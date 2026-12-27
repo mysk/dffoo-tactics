@@ -1,7 +1,7 @@
 // Keeps the app's own files on the device, as one set with the version they were built as. The build fills in the
 // two names below. Game content is not kept here: it is the size of a game, not of an app.
-const version = "7ba17c05f2879db5";
-const files = ["./","./app/assetWorker-et9us3iT.js","./app/dz-C2eGiNp9.wasm","./app/etc-B-f0iDSb.wasm","./app/g1m-CqdiQew6.wasm","./app/g1t-Dk9VAhOt.wasm","./app/g2a-D7VKmBZ4.wasm","./app/index-BzCGscb3.css","./app/index-C4ve5FLN.js","./app/swf-C4OV1w9u.wasm","./app/upload-vAOIFauq.wasm","./icon.png","./manifest.webmanifest"];
+const version = "c79494510363f989";
+const files = ["./","./app/assetWorker-et9us3iT.js","./app/dz-C2eGiNp9.wasm","./app/etc-B-f0iDSb.wasm","./app/g1m-CqdiQew6.wasm","./app/g1t-Dk9VAhOt.wasm","./app/g2a-D7VKmBZ4.wasm","./app/index-BzCGscb3.css","./app/index-DYeastB3.js","./app/swf-C4OV1w9u.wasm","./app/upload-vAOIFauq.wasm","./icon.png","./manifest.webmanifest"];
 const own = "memoria-player-";
 
 self.addEventListener("install", (event) => {
