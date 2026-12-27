@@ -5,8 +5,6 @@ Fantasy Opera Omnia. Lead Ramza, Agrias and Shantotto against two goblins, a ske
 
 **[Play it](https://mysk.github.io/dffoo-tactics/)**
 
-![The title screen](docs/title.jpg)
-
 ![A battle on the green field](docs/battle.jpg)
 
 ## How to play
