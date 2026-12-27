@@ -41,8 +41,3 @@ npx serve
 ```
 
 It needs a browser with WebGL 2.
-
-## Credits
-
-An unofficial fan project, not affiliated with or endorsed by Square Enix. Final Fantasy, Dissidia Final Fantasy Opera
-Omnia and their characters, art, music and voices belong to Square Enix.
