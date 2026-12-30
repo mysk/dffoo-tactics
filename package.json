@@ -1,0 +1,31 @@
+{
+  "name": "dffoo-tactics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "provision": "node tools/provision.mjs",
+    "edit": "memoria edit",
+    "check": "memoria check",
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs --open",
+    "play": "npm run build && npm start",
+    "site": "npm run build && node tools/site.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@memoriaengine/engine": "link:../memoria/packages/engine",
+    "@memoriaengine/formats": "link:../memoria-formats",
+    "@memoriaengine/interface": "link:../memoria/packages/interface",
+    "@memoriaengine/runtime": "link:../memoria/packages/runtime"
+  },
+  "devDependencies": {
+    "@memoriaengine/memoria": "link:../memoria/packages/memoria",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

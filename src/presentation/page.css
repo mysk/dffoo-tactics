@@ -1,0 +1,18 @@
+/*
+ * The page of a built player: the game stands in the middle of it at the size it is drawn at. Memoria's player fits
+ * the game to `#screen`, which would else be the whole page. A page smaller than the game still shows all of it. The
+ * Editor's own pages have no such element.
+ */
+body > #screen {
+  margin: auto;
+  inset: 0;
+  width: min(100%, 1280px);
+  height: min(100%, 720px);
+}
+/* On whole pixels, as it would be blurred between them. */
+@supports (top: round(down, 1px, 1px)) {
+  body > #screen {
+    margin: 0;
+    inset: max(0px, round(down, 50% - 360px, 1px)) auto auto max(0px, round(down, 50% - 640px, 1px));
+  }
+}

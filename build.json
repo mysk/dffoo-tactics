@@ -1,8 +1,12 @@
 {
   "target": "web",
   "project": "DFFOO Tactics",
-  "version": "c79494510363f989",
+  "version": "3e7e5f0c4f344893",
   "entry": "start",
+  "files": 363,
   "assets": 116,
-  "imports": 126
+  "imports": 126,
+  "textures": [
+    "full"
+  ]
 }

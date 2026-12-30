@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "DFFOO Tactics",
+  "gameApplication": {
+    "id": "dffoo-tactics",
+    "scripts": "Scripts/registry.mjs",
+    "tools": "tools/importers.mjs"
+  },
+  "plugins": ["@memoriaengine/formats/g1m", "@memoriaengine/formats/swf", "@memoriaengine/formats/xf1g"],
+  "player": { "productName": "DFFOO Tactics", "backgroundColour": "#000000", "orientation": "landscape" },
+  "prefabs": ["Interfaces/loading.prefab.json"],
+  "overlay": { "stage": [1136, 640], "prefab": "Interfaces/loading.prefab.json" },
+  "scripts": [{ "module": "Scripts/loading.ts", "enabled": true }],
+  "activeScene": "green-field",
+  "assets": [],
+  "scenes": [
+    { "id": "start", "file": "Scenes/start.scene.json" },
+    { "id": "green-field", "file": "Scenes/green-field.scene.json" }
+  ]
+}

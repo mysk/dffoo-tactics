@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "name": "loading",
+  "interface": {
+    "stage": [1136, 640],
+    "fit": "display",
+    "defaults": {
+      "font": {
+        "atlas": "font_en.g1t.dz",
+        "pen": 1
+      }
+    },
+    "elements": [
+      {
+        "kind": "panel",
+        "name": "loading",
+        "order": 10,
+        "size": [0, 0],
+        "stretch": [1, 1],
+        "shown": "loading-shown",
+        "alpha": "loading-level",
+        "children": [
+          {
+            "kind": "panel",
+            "name": "black",
+            "shown": "plate-shown",
+            "size": [0, 0],
+            "stretch": [1, 1],
+            "fill": "#000000"
+          },
+          {
+            "kind": "panel",
+            "name": "plate",
+            "shown": "plate-shown",
+            "anchor": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "size": [1136, 640],
+            "touch": false,
+            "children": [
+              {
+                "kind": "image",
+                "name": "agrias",
+                "texture": "Interface/Loading/agrias.jpg",
+                "at": [-2, -1],
+                "size": [1140, 642],
+                "touch": false,
+                "shown": "loading-agrias"
+              },
+              {
+                "kind": "image",
+                "name": "ramza",
+                "texture": "Interface/Loading/ramza.jpg",
+                "at": [-2, -1],
+                "size": [1140, 642],
+                "touch": false,
+                "shown": "loading-ramza"
+              },
+              {
+                "kind": "image",
+                "name": "flourish",
+                "source": "Textures/stl_loading_screen_parts.g1t.dz#2",
+                "at": [3, 557.2],
+                "size": [218.112, 82.8],
+                "crop": [0, 0, 512, 194.3662],
+                "touch": false
+              },
+              {
+                "kind": "image",
+                "name": "tail",
+                "source": "Textures/stl_loading_screen_parts.g1t.dz#3",
+                "at": [524, 555],
+                "size": [218.112, 85],
+                "crop": [0, 0, 512, 199.5305],
+                "touch": false
+              },
+              {
+                "kind": "image",
+                "name": "line",
+                "source": "Textures/stl_loading_screen_parts.g1t.dz#5",
+                "at": [24.1, 625.16],
+                "size": [640.5, 6.816],
+                "crop": [0, 160, 4, 16],
+                "touch": false
+              },
+              {
+                "kind": "image",
+                "name": "left",
+                "source": "Textures/stl_loading_screen_parts.g1t.dz#4",
+                "at": [4, 557],
+                "size": [54.528, 83],
+                "crop": [0, 0, 128, 194.8357],
+                "touch": false
+              },
+              {
+                "kind": "image",
+                "name": "right",
+                "source": "Textures/stl_loading_screen_parts.g1t.dz#6",
+                "at": [661, 557],
+                "size": [109.056, 83],
+                "crop": [0, 0, 256, 194.8357],
+                "touch": false
+              },
+              {
+                "kind": "text",
+                "name": "place",
+                "at": [72, 540],
+                "size": [600, 30],
+                "fontSize": 26,
+                "glyph": [26, 26],
+                "align": "l",
+                "line": true,
+                "bind": "loading-place",
+                "colour": {
+                  "top": "#ffffff",
+                  "bottom": "#b4bccb"
+                }
+              },
+              {
+                "kind": "text",
+                "name": "tip",
+                "at": [72, 580],
+                "size": [640, 22],
+                "fontSize": 18,
+                "glyph": [18, 18],
+                "align": "l",
+                "line": true,
+                "bind": "loading-tip",
+                "colour": "#ffffff"
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "name": "mark",
+            "shown": "plate-shown",
+            "anchor": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "size": [1136, 640],
+            "touch": false,
+            "children": [
+              {
+                "kind": "movie",
+                "name": "indicator",
+                "at": [-12.4444, 8],
+                "movie": "loading_tgt.swf",
+                "atlas": "loading.g1t",
+                "in": "LOOP",
+                "loop": true
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "name": "title",
+            "anchor": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "size": [1136, 640],
+            "touch": false,
+            "shown": "title-shown",
+            "alpha": "title-level",
+            "children": [
+              {
+                "kind": "image",
+                "name": "picture",
+                "texture": "Interface/Loading/title.jpg",
+                "at": [-2, -1],
+                "size": [1140, 642],
+                "touch": false
+              },
+              {
+                "kind": "panel",
+                "name": "start",
+                "size": [1136, 640],
+                "touch": false,
+                "alpha": "title-start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "name": "words",
+                    "at": [268, 566],
+                    "size": [600, 28],
+                    "fontSize": 24,
+                    "glyph": [24, 24],
+                    "align": "c",
+                    "line": true,
+                    "text": "Tap to Start",
+                    "colour": "#ffffff"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

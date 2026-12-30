@@ -1,0 +1,11 @@
+node_modules/
+
+# What Memoria makes from the project. It is made again as it is needed. `npm run site` puts a build at the root,
+# in `app`, `content` and the files beside them, which GitHub Pages serves.
+Builds/
+Library/
+
+# Copied from ETERNA by `npm run provision`. Square Enix's: never commit or publish them.
+Assets/
+Reference/
+Art/Loading/
