@@ -1,7 +1,9 @@
 import { openResource } from "@memoriaengine/formats/content";
 import { createEffectStripDevice, createParticleDevice, loadResidentStripBank } from "@memoriaengine/formats/xf1g";
-import type { Mat4, Vec3 } from "@memoriaengine/runtime";
+import type { GraphicsDevice } from "@memoriaengine/graphics";
+import type { Mat4, Vec3 } from "@memoriaengine/math";
 import type { FieldMap } from "../tactics/map.ts";
+import type { Frame } from "./litFrame.ts";
 import { groundAt } from "./space.ts";
 import { sun, unit } from "./sun.ts";
 
@@ -54,7 +56,7 @@ export class Weather {
   #disposed = false;
 
   constructor(
-    private readonly gl: WebGL2RenderingContext,
+    private readonly graphics: GraphicsDevice,
     private readonly map: FieldMap,
     private readonly random: Random,
   ) {}
@@ -65,7 +67,7 @@ export class Weather {
     const { definitions, pages } = await loadResidentStripBank(bytes, [effect], bank, sourceSha256);
     if (this.#disposed) return;
     this.#effect = definitions.get(effect);
-    this.#strips = createEffectStripDevice(this.gl, pages);
+    this.#strips = createEffectStripDevice(this.graphics, pages);
     this.#device = createParticleDevice(1 / 60, this.random);
     this.#scene = this.#device.openScene();
   }
@@ -83,7 +85,7 @@ export class Weather {
   }
 
   /** Draws it over what is there, seen from `eye`. Answers the draws made. */
-  draw(camera: Mat4, view: View, eye: Vec3, close: boolean): number {
+  draw(frame: Frame, camera: Mat4, view: View, eye: Vec3, close: boolean): number {
     if (!this.#scene || !this.#strips || !this.#begun) return 0;
     const blown = this.#time - gusts.first;
     const since = blown < 0 ? 0 : blown % gusts.every;
@@ -96,7 +98,7 @@ export class Weather {
       return gust > 0 ? [this.#leaf(strip, gust, close ? 1 : leafSize)] : [];
     });
     if (this.#card) drawn.push(...columns.map((at, index) => this.#column(this.#card!, at, index, eye)));
-    return drawn.length ? this.#strips.draw(camera, drawn) : 0;
+    return drawn.length ? this.#strips.draw(frame, camera, drawn) : 0;
   }
 
   /**

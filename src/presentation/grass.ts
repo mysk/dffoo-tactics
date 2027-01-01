@@ -1,5 +1,6 @@
-import type { Mat4, Vec3 } from "@memoriaengine/runtime";
-import { createProgram, releaseProgram } from "@memoriaengine/runtime/rendering";
+import type { GraphicsDevice, GraphicsTexture, ShaderSource } from "@memoriaengine/graphics";
+import type { Mat4, Vec3 } from "@memoriaengine/math";
+import type { Frame } from "./litFrame.ts";
 import { directions, opposite, side, steps, type FieldMap, type Tile } from "../tactics/map.ts";
 import { chances } from "./chance.ts";
 import { landOf } from "./land.ts";
@@ -12,16 +13,15 @@ float gust(vec2 at, float time) {
   return 0.5 + 0.5 * wave * (0.65 + 0.35 * sin(at.x * 0.0017 - time * 0.45));
 }`;
 
+export const windWgsl = `
+fn gust(at: vec2f, time: f32) -> f32 {
+  let wave = sin(dot(at, vec2f(0.0052, 0.0021)) - time * 1.7 + sin(at.y * 0.0043 + time * 0.31) * 1.7);
+  return 0.5 + 0.5 * wave * (0.65 + 0.35 * sin(at.x * 0.0017 - time * 0.45));
+}`;
+
 const treaders = 8;
-const vertex = `#version 300 es
-layout(location=0) in vec4 aRoot;  // where it grows, and how tall
+const vertex = `layout(location=0) in vec4 aRoot;  // where it grows, and how tall
 layout(location=1) in vec4 aBlade; // the way it leans, its own tone and the moment it sways by
-uniform mat4 uCamera;
-uniform vec3 uRight;
-uniform float uTime;
-uniform sampler2D uGrass, uMarks;
-uniform vec4 uBoard;
-uniform vec3 uFeet[${treaders}];
 out vec3 colour;
 ${windShader}
 void main() {
@@ -31,7 +31,7 @@ void main() {
   vec2 lean = aBlade.xy + vec2(0.6, 0.24) * wind + vec2(0.13, 0.08) * sin(uTime * 5.0 + aBlade.w);
   float tall = aRoot.w;
   for (int i = 0; i < ${treaders}; i++) {
-    vec3 off = aRoot.xyz - uFeet[i];
+    vec3 off = aRoot.xyz - uFeet[i].xyz;
     float near = (1.0 - smoothstep(12.0, 34.0, length(off.xz))) * step(abs(off.y), 25.0);
     lean += normalize(off.xz + 0.001) * near * 1.5;
     tall *= 1.0 - 0.5 * near;
@@ -51,11 +51,56 @@ void main() {
   }
   gl_Position = uCamera * vec4(at, 1.0);
 }`;
-const fragment = `#version 300 es
-precision highp float;
-in vec3 colour;
+const fragment = `in vec3 colour;
 out vec4 fragment;
 void main() { fragment = vec4(colour, 1.0); }`;
+
+/** `uBoard` is the board's corner in the world, and one over its size. */
+const grassShader: ShaderSource = {
+  label: "the grass of a field",
+  uniforms: {
+    uCamera: "mat4",
+    uRight: "vec3",
+    uTime: "float",
+    uBoard: "vec4",
+    uFeet: { array: "vec4", count: treaders },
+  },
+  textures: { uGrass: "sampled", uMarks: "sampled" },
+  glsl: { vertex, fragment },
+  wgsl: `struct Corner { @builtin(position) position: vec4f, @location(0) colour: vec3f }
+${windWgsl}
+@vertex fn vertex(
+  @builtin(vertex_index) index: u32,
+  @location(0) root: vec4f,
+  @location(1) blade: vec4f,
+) -> Corner {
+  let time = uniforms.uTime;
+  let up = f32(index / 2u) / 2.0;
+  let across = select(f32(index % 2u) * 2.0 - 1.0, 0.0, index == 4u);
+  let wind = gust(root.xz, time);
+  var lean = blade.xy + vec2f(0.6, 0.24) * wind + vec2f(0.13, 0.08) * sin(time * 5.0 + blade.w);
+  var tall = root.w;
+  for (var i = 0; i < ${treaders}; i++) {
+    let off = root.xyz - uniforms.uFeet[i].xyz;
+    let near = (1.0 - smoothstep(12.0, 34.0, length(off.xz))) * step(abs(off.y), 25.0);
+    lean += normalize(off.xz + 0.001) * near * 1.5;
+    tall *= 1.0 - 0.5 * near;
+  }
+  let bend = up * up * tall;
+  var at = root.xyz + uniforms.uRight * across * (1.0 - up * 0.55) * (0.9 + tall * 0.035);
+  at += vec3f(lean.x * bend, up * tall * (1.0 - 0.25 * min(1.0, dot(lean, lean))), lean.y * bend);
+  var ground = textureSampleLevel(uGrass, uGrassSampler, root.xz / 520.0, 3.0).rgb;
+  ground *= 0.72 + 0.62 * textureSampleLevel(uGrass, uGrassSampler, root.zx / 2300.0 + 0.3, 2.0).g;
+  var colour = ground * mix(vec3f(0.95), vec3f(1.16, 1.18, 1.0) * blade.z, up) * (1.0 + 0.16 * wind * up);
+  let on = (root.xz - uniforms.uBoard.xy) * uniforms.uBoard.zw;
+  if (min(on.x, on.y) > 0.0 && max(on.x, on.y) < 1.0) {
+    let mark = textureSampleLevel(uMarks, uMarksSampler, on, 0.0);
+    colour = mix(colour, mark.rgb * (0.8 + 0.7 * up), mark.a * 0.75 * step(root.w, 24.0));
+  }
+  return Corner(clipPosition(uniforms.uCamera * vec4f(at, 1.0)), colour);
+}
+@fragment fn fragment(corner: Corner) -> @location(0) vec4f { return vec4f(corner.colour, 1.0); }`,
+};
 
 const stride = 8;
 
@@ -135,86 +180,78 @@ export function growGrass(map: FieldMap): Float32Array<ArrayBuffer> {
 
 /** The grass of a field, drawn blade by blade. It lies down in the wind and under feet. */
 export class Grass {
-  readonly #program;
-  readonly #vao;
-  readonly #buffer;
+  readonly #shader;
+  readonly #values;
+  readonly #pipeline;
+  readonly #blades;
   readonly #marks;
   readonly #count;
 
   constructor(
-    private readonly gl: WebGL2RenderingContext,
+    private readonly device: GraphicsDevice,
     private readonly map: FieldMap,
   ) {
     const blades = growGrass(map);
     this.#count = blades.length / stride;
-    this.#program = createProgram(gl, vertex, fragment);
-    this.#vao = gl.createVertexArray();
-    this.#buffer = gl.createBuffer();
-    gl.bindVertexArray(this.#vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.#buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, blades, gl.STATIC_DRAW);
-    for (const location of [0, 1]) {
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, 4, gl.FLOAT, false, stride * 4, location * 16);
-      gl.vertexAttribDivisor(location, 1);
-    }
-    gl.bindVertexArray(null);
-    this.#marks = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, this.#marks);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, map.width, map.depth);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    this.#shader = device.createShader(grassShader);
+    this.#values = this.#shader.uniforms();
+    this.#pipeline = device.createPipeline({
+      shader: this.#shader,
+      vertex: [
+        {
+          stride: stride * 4,
+          instance: true,
+          attributes: [0, 1].map((location) => ({ location, format: "float4" as const, offset: location * 16 })),
+        },
+      ],
+      topology: "triangle-strip",
+      depth: { compare: "less-equal", write: true },
+    });
+    this.#blades = device.createBuffer("vertex", blades);
+    this.#marks = device.createTexture({ width: map.width, height: map.depth, filter: "nearest", wrap: "clamp" });
   }
 
   /** Draws every blade. `ground` is what it grows from, `marks` the tiles lit up and `feet` what treads it down. */
   draw(
+    { target, viewport }: Frame,
     camera: Mat4,
     right: Vec3,
     time: number,
-    ground: WebGLTexture,
+    ground: GraphicsTexture,
     marks: readonly { tile: Tile; colour: readonly number[] }[],
     feet: readonly Vec3[],
   ): number {
-    const { gl, map } = this;
+    const { map } = this;
     const lit = new Uint8Array(map.width * map.depth * 4);
     for (const { tile, colour } of marks)
       lit.set(
         colour.map((value) => Math.round(value * 255)),
         (tile.z * map.width + tile.x) * 4,
       );
-    const at = (name: string) => gl.getUniformLocation(this.#program, name);
-    gl.useProgram(this.#program);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, this.#marks);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, map.width, map.depth, gl.RGBA, gl.UNSIGNED_BYTE, lit);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, ground);
-    gl.uniform1i(at("uGrass"), 0);
-    gl.uniform1i(at("uMarks"), 1);
-    gl.uniformMatrix4fv(at("uCamera"), false, camera);
-    gl.uniform3f(at("uRight"), ...right);
-    gl.uniform1f(at("uTime"), time);
-    gl.uniform4f(
-      at("uBoard"),
-      cornerX(map, 0),
-      cornerZ(map, 0),
-      1 / (map.width * tileSize),
-      1 / (map.depth * tileSize),
-    );
-    const trodden = Array.from({ length: treaders }, (_, index) => feet[index] ?? [0, -9999, 0]);
-    gl.uniform3fv(at("uFeet"), trodden.flat());
-    gl.bindVertexArray(this.#vao);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 5, this.#count);
-    gl.bindVertexArray(null);
+    this.#marks.write(lit);
+    const trodden = Array.from({ length: treaders }, (_, index) => [...(feet[index] ?? [0, -9999, 0]), 0]);
+    this.device.draw({
+      target,
+      viewport,
+      pipeline: this.#pipeline,
+      vertices: [this.#blades],
+      uniforms: this.#values
+        .set("uCamera", camera)
+        .set("uRight", right)
+        .set("uTime", time)
+        .set("uBoard", [cornerX(map, 0), cornerZ(map, 0), 1 / (map.width * tileSize), 1 / (map.depth * tileSize)])
+        .set("uFeet", trodden.flat()),
+      textures: [ground, this.#marks],
+      count: 5,
+      instances: this.#count,
+    });
     return 1;
   }
 
   dispose() {
-    const { gl } = this;
-    releaseProgram(gl, this.#program);
-    gl.deleteVertexArray(this.#vao);
-    gl.deleteBuffer(this.#buffer);
-    gl.deleteTexture(this.#marks);
+    this.#pipeline.destroy();
+    this.#shader.destroy();
+    this.#blades.destroy();
+    this.#marks.destroy();
   }
 }

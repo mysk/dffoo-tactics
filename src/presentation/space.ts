@@ -1,4 +1,4 @@
-import type { Vec3 } from "@memoriaengine/runtime";
+import type { Vec3 } from "@memoriaengine/math";
 import {
   footing,
   middle,

@@ -1,11 +1,22 @@
 import { loadStage } from "@memoriaengine/formats/g1m";
-import type { Mat4, Vec3 } from "@memoriaengine/runtime";
-import { createProgram, releaseProgram } from "@memoriaengine/runtime/rendering";
+import type {
+  GraphicsBuffer,
+  GraphicsDevice,
+  GraphicsPipeline,
+  GraphicsTexture,
+  PipelineSource,
+  ShaderSource,
+  TextureWrap,
+  VertexBufferLayout,
+  VertexFormat,
+} from "@memoriaengine/graphics";
+import type { Mat4, Vec3 } from "@memoriaengine/math";
 import { directions, opposite, side, steps, type FieldMap, type PropPlacement, type Tile } from "../tactics/map.ts";
-import { depthFragment, flatFragment, flatVertex, styles, terrainFragment, terrainVertex } from "./boardShaders.ts";
+import { depthShader, flatShader, styles, terrainShader } from "./boardShaders.ts";
 import { Grass } from "./grass.ts";
 import { boardHalf, Life } from "./life.ts";
 import { landOf, margin } from "./land.ts";
+import type { Frame } from "./litFrame.ts";
 import { cornerX, cornerZ, groundAt, tileSize, worldHeight } from "./space.ts";
 import { acrossSun, sun, sunCamera } from "./sun.ts";
 import { buildTerrain, terrainStride } from "./terrainMesh.ts";
@@ -71,7 +82,25 @@ const unitSquare = [
 const quad = (corners: number[][], uvs: readonly (readonly number[])[], colour: Colour, style: number) =>
   [0, 1, 2, 0, 2, 3].flatMap((index) => [...corners[index], ...uvs[index], ...colour, style]);
 
-/** Draws the board, what is lit on it and what grows on it, on the runtime's own WebGL context. */
+/** Attributes one after another in a buffer, each at the location of its place. */
+function layout(stride: number, formats: VertexFormat[]): VertexBufferLayout {
+  let offset = 0;
+  const attributes = formats.map((format, location) => {
+    const attribute = { location, format, offset };
+    offset += format === "float" ? 4 : Number(format.at(-1)) * 4;
+    return attribute;
+  });
+  return { stride: stride * 4, attributes };
+}
+
+/** How a flat piece is laid on what is there: whether over it or in its place, and whether it hides what follows. */
+type Laid = "solid" | "over" | "through";
+const over = {
+  color: { source: "src-alpha", destination: "one-minus-src-alpha" },
+  alpha: { source: "one", destination: "one-minus-src-alpha" },
+} as const;
+
+/** Draws the board, what is lit on it and what grows on it, through the runtime's graphics device. */
 export class BoardRenderer {
   marks: Mark[] = [];
   arrows: Arrow[] = [];
@@ -85,30 +114,36 @@ export class BoardRenderer {
   readonly #flat;
   readonly #depth;
   readonly #grass;
+  readonly #ground;
+  readonly #solids;
+  /** A buffer for each flat drawing of a frame, in their order. */
+  readonly #pieces: GraphicsBuffer[] = [];
+  #piece = 0;
   readonly #scene: Placed[];
   /** What flies and falls over the field, and what feet stir up. */
   readonly life: Life;
   /** Where the grass is trodden down. */
   feet: Vec3[] = [];
-  readonly #textures: Partial<Record<Sheet | (typeof grounds)[number], WebGLTexture>> = {};
+  readonly #textures: Partial<Record<Sheet | (typeof grounds)[number], GraphicsTexture>> = {};
   #disposed = false;
 
   constructor(
-    private readonly gl: WebGL2RenderingContext,
+    private readonly device: GraphicsDevice,
     private readonly map: FieldMap,
   ) {
     const mesh = buildTerrain(map);
-    this.#terrain = {
-      program: createProgram(gl, terrainVertex, terrainFragment),
-      ...this.#buffer([3, 3, 2, 2], terrainStride, mesh),
-      count: mesh.length / terrainStride,
-    };
-    this.#flat = {
-      program: createProgram(gl, flatVertex, flatFragment),
-      ...this.#buffer([3, 2, 4, 1], flatStride),
-    };
-    this.#depth = createProgram(gl, terrainVertex, depthFragment);
-    this.#grass = new Grass(gl, map);
+    this.#ground = { buffer: device.createBuffer("vertex", mesh), count: mesh.length / terrainStride };
+    const ground = [layout(terrainStride, ["float3", "float3", "float2", "float2"])];
+    const solid: Partial<PipelineSource> = { depth: { compare: "less-equal", write: true } };
+    this.#terrain = this.#drawnBy(terrainShader, ground, { solid });
+    this.#depth = this.#drawnBy(depthShader, ground, { solid: { ...solid, color: false } });
+    this.#flat = this.#drawnBy(flatShader, [layout(flatStride, ["float3", "float2", "float4", "float"])], {
+      solid,
+      over: { ...solid, blend: over },
+      through: { depth: { compare: "less-equal", write: false }, blend: over },
+    });
+    this.#solids = [this.#terrain, this.#depth, this.#flat];
+    this.#grass = new Grass(device, map);
     this.life = new Life(map);
     this.#scene = map.props.map((prop) => ({ prop, at: this.#propPlace(prop) }));
     this.#textures.ground = this.#groundTexture();
@@ -122,12 +157,11 @@ export class BoardRenderer {
       ),
     );
     if (this.#disposed) return;
-    const { MIRRORED_REPEAT, CLAMP_TO_EDGE } = this.gl;
-    this.#textures.grass = this.#texture(cut(prairie.pages[1]), MIRRORED_REPEAT);
-    this.#textures.track = this.#texture(cut(ruins.pages[2], [66, 0, 194, 256]), MIRRORED_REPEAT);
-    this.#textures.earth = this.#texture(cut(hills.pages[2], [0, 262, 512, 512]), MIRRORED_REPEAT);
-    this.#textures.prairie = this.#texture(cut(prairie.pages[2], undefined, true), CLAMP_TO_EDGE);
-    this.#textures.ruins = this.#texture(cut(ruins.pages[4], undefined, true), CLAMP_TO_EDGE);
+    this.#textures.grass = this.#texture(cut(prairie.pages[1]), "mirror");
+    this.#textures.track = this.#texture(cut(ruins.pages[2], [66, 0, 194, 256]), "mirror");
+    this.#textures.earth = this.#texture(cut(hills.pages[2], [0, 262, 512, 512]), "mirror");
+    this.#textures.prairie = this.#texture(cut(prairie.pages[2], undefined, true), "clamp");
+    this.#textures.ruins = this.#texture(cut(ruins.pages[4], undefined, true), "clamp");
   }
 
   /** How far the board reaches from its middle. */
@@ -136,132 +170,90 @@ export class BoardRenderer {
   }
 
   /** Draws what of the board throws a shadow, as the sun sees it. Answers the draws made. */
-  drawShade(): number {
+  drawShade(frame: Frame): number {
+    // The sun's picture is the first of a frame, so its flat drawings begin again here.
+    this.#piece = 0;
     if (!this.#textures.ruins) return 0;
-    const { gl } = this;
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LEQUAL);
-    gl.disable(gl.BLEND);
-    gl.disable(gl.CULL_FACE);
-    gl.useProgram(this.#depth);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.#depth, "uCamera"), false, sunCamera);
-    gl.bindVertexArray(this.#terrain.vao);
-    gl.drawArrays(gl.TRIANGLES, 0, this.#terrain.count);
+    const { pipelines, values } = this.#depth;
+    this.device.draw({
+      ...frame,
+      pipeline: pipelines.solid,
+      vertices: [this.#ground.buffer],
+      uniforms: values.set("uCamera", sunCamera),
+      count: this.#ground.count,
+    });
     let draws = 1;
-    for (const sheet of sheets) draws += this.#drawFlat(sunCamera, this.#scenery(sheet, acrossSun, true), sheet);
-    draws += this.#drawFlat(sunCamera, this.life.birds(this.time));
-    this.#rest();
-    return draws;
+    for (const sheet of sheets)
+      draws += this.#drawFlat(frame, "solid", sunCamera, this.#scenery(sheet, acrossSun, true), sheet);
+    return draws + this.#drawFlat(frame, "solid", sunCamera, this.life.birds(this.time));
   }
 
-  /** Draws the ground and what stands on it, before the characters. Answers the draws made. */
-  draw(camera: Mat4, eye: Vec3, right: Vec3): number {
+  /**
+   * Draws the ground and what stands on it, before the characters. `close` is the camera for what lies on the ground,
+   * which holds it a little nearer than the ground itself. Answers the draws made.
+   */
+  draw(frame: Frame, camera: Mat4, close: Mat4, eye: Vec3, right: Vec3): number {
     if (!this.#textures.ruins) return 0;
-    const { gl, map } = this;
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LEQUAL);
-    gl.depthMask(true);
-    gl.disable(gl.BLEND);
-    gl.disable(gl.CULL_FACE);
-    const { program, vao, count } = this.#terrain;
-    const at = (name: string) => gl.getUniformLocation(program, name);
-    gl.useProgram(program);
-    gl.uniformMatrix4fv(at("uCamera"), false, camera);
-    gl.uniform1f(at("uTime"), this.time);
+    const { map } = this;
     const [across, along] = [map.width, map.depth].map((tiles) => 1 / ((tiles + margin * 2) * tileSize));
-    gl.uniform4f(at("uBoard"), cornerX(map, -margin), cornerZ(map, -margin), across, along);
-    grounds.forEach((name, slot) => {
-      gl.activeTexture(gl.TEXTURE0 + slot);
-      gl.bindTexture(gl.TEXTURE_2D, this.#textures[name]!);
-      gl.uniform1i(at(`u${name[0].toUpperCase()}${name.slice(1)}`), slot);
+    this.device.draw({
+      ...frame,
+      pipeline: this.#terrain.pipelines.solid,
+      vertices: [this.#ground.buffer],
+      uniforms: this.#terrain.values
+        .set("uCamera", camera)
+        .set("uTime", this.time)
+        .set("uBoard", [cornerX(map, -margin), cornerZ(map, -margin), across, along]),
+      textures: grounds.map((name) => this.#textures[name]!),
+      count: this.#ground.count,
     });
-    gl.bindVertexArray(vao);
-    gl.drawArrays(gl.TRIANGLES, 0, count);
     const lit = this.marks.filter(({ style }) => style !== "ring");
-    this.#grass.draw(camera, right, this.time, this.#textures.grass!, lit, this.feet);
-
-    this.#blend();
-    gl.depthMask(false);
-    gl.enable(gl.POLYGON_OFFSET_FILL);
-    gl.polygonOffset(-1, -2);
-    let draws = 2 + this.#drawFlat(camera, this.#onGround());
-    gl.disable(gl.POLYGON_OFFSET_FILL);
-    gl.depthMask(true);
-    for (const sheet of sheets) draws += this.#drawFlat(camera, this.#scenery(sheet, right, false, eye), sheet);
-    this.#rest();
+    this.#grass.draw(frame, camera, right, this.time, this.#textures.grass!, lit, this.feet);
+    let draws = 2 + this.#drawFlat(frame, "through", close, this.#onGround());
+    for (const sheet of sheets)
+      draws += this.#drawFlat(frame, "over", camera, this.#scenery(sheet, right, false, eye), sheet);
     return draws;
   }
 
   /** Draws what stands over the characters: the arrows and all that is in the air. Answers the draws made. */
-  drawOver(camera: Mat4, right: Vec3, up: Vec3): number {
+  drawOver(frame: Frame, camera: Mat4, right: Vec3, up: Vec3): number {
     if (!this.#textures.ruins) return 0;
-    this.gl.enable(this.gl.DEPTH_TEST);
-    this.#blend();
-    let draws = this.#drawFlat(camera, [...this.#arrowFaces(), ...this.life.birds(this.time)]);
-    this.gl.depthMask(false);
-    draws += this.#drawFlat(camera, this.life.small(this.time, { right, up }));
-    this.#rest();
-    return draws;
+    const draws = this.#drawFlat(frame, "over", camera, [...this.#arrowFaces(), ...this.life.birds(this.time)]);
+    return draws + this.#drawFlat(frame, "through", camera, this.life.small(this.time, { right, up }));
   }
 
   dispose() {
     this.#disposed = true;
-    const { gl } = this;
-    for (const { program, vao, buffer } of [this.#terrain, this.#flat]) {
-      releaseProgram(gl, program);
-      gl.deleteVertexArray(vao);
-      gl.deleteBuffer(buffer);
+    for (const { shader, pipelines } of this.#solids) {
+      for (const pipeline of Object.values(pipelines)) pipeline.destroy();
+      shader.destroy();
     }
-    releaseProgram(gl, this.#depth);
+    for (const buffer of [this.#ground.buffer, ...this.#pieces]) buffer.destroy();
     this.#grass.dispose();
-    for (const texture of Object.values(this.#textures)) gl.deleteTexture(texture);
+    for (const texture of Object.values(this.#textures)) texture.destroy();
   }
 
-  #blend() {
-    const { gl } = this;
-    gl.enable(gl.BLEND);
-    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  /** A shader with a pipeline for each way it is drawn. */
+  #drawnBy<Way extends Laid>(
+    source: ShaderSource,
+    vertex: VertexBufferLayout[],
+    ways: Record<Way, Partial<PipelineSource>>,
+  ) {
+    const shader = this.device.createShader(source);
+    const pipelines = Object.fromEntries(
+      Object.entries<Partial<PipelineSource>>(ways).map(([way, state]) => [
+        way,
+        this.device.createPipeline({ shader, vertex, ...state }),
+      ]),
+    ) as Record<Way, GraphicsPipeline>;
+    return { shader, pipelines, values: shader.uniforms() };
   }
 
-  /** Leaves the context as the runtime's other systems expect to find it. */
-  #rest() {
-    const { gl } = this;
-    gl.disable(gl.BLEND);
-    gl.depthMask(true);
-    gl.bindVertexArray(null);
-    gl.activeTexture(gl.TEXTURE0);
-  }
-
-  #buffer(sizes: number[], stride: number, data?: Float32Array<ArrayBuffer>) {
-    const { gl } = this;
-    const vao = gl.createVertexArray();
-    const buffer = gl.createBuffer();
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    if (data) gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    let offset = 0;
-    sizes.forEach((size, location) => {
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride * 4, offset * 4);
-      offset += size;
-    });
-    gl.bindVertexArray(null);
-    return { vao, buffer };
-  }
-
-  #texture({ width, height, rgba }: Picture, wrap: number, mips = true): WebGLTexture {
-    const { gl } = this;
-    const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+  #texture({ width, height, rgba }: Picture, wrap: TextureWrap, mips = true): GraphicsTexture {
+    const levels = mips ? Math.floor(Math.log2(Math.max(width, height))) + 1 : 1;
+    const texture = this.device.createTexture({ width, height, levels, mip: mips, wrap });
+    texture.write(rgba);
+    if (mips) texture.makeLevels();
     return texture;
   }
 
@@ -298,23 +290,24 @@ export class BoardRenderer {
         const share = [(track / count) * 255, (earth / count) * 255, water ? 255 : 0, bank * 255];
         rgba.set(share, (z * width + x) * 4);
       }
-    return this.#texture({ width, height: depth, rgba }, this.gl.CLAMP_TO_EDGE, false);
+    return this.#texture({ width, height: depth, rgba }, "clamp", false);
   }
 
-  #drawFlat(camera: Mat4, vertices: number[], sheet: Sheet = "prairie"): number {
+  #drawFlat(frame: Frame, laid: Laid, camera: Mat4, vertices: number[], sheet: Sheet = "prairie"): number {
     if (!vertices.length) return 0;
-    const { gl } = this;
-    const { program, vao, buffer } = this.#flat;
-    gl.useProgram(program);
-    gl.uniformMatrix4fv(gl.getUniformLocation(program, "uCamera"), false, camera);
-    gl.uniform1f(gl.getUniformLocation(program, "uTime"), this.time);
-    gl.uniform1i(gl.getUniformLocation(program, "uSheet"), 0);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.#textures[sheet]!);
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from(vertices), gl.DYNAMIC_DRAW);
-    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / flatStride);
+    const data = Float32Array.from(vertices);
+    const index = this.#piece++;
+    const buffer = (this.#pieces[index] ??= this.device.createBuffer("vertex", data));
+    buffer.set(data);
+    const { pipelines, values } = this.#flat;
+    this.device.draw({
+      ...frame,
+      pipeline: pipelines[laid],
+      vertices: [buffer],
+      uniforms: values.set("uCamera", camera).set("uTime", this.time),
+      textures: [this.#textures[sheet]!],
+      count: vertices.length / flatStride,
+    });
     return 1;
   }
 

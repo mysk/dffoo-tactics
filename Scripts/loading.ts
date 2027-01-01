@@ -1,4 +1,4 @@
-import { Script } from "@memoriaengine/runtime/scripts";
+import { Script } from "@memoriaengine/scripting";
 import { pictures } from "../src/presentation/loading.ts";
 import { progress } from "../src/progress.ts";
 import { levelOf, levels } from "../src/tactics/levels.ts";

@@ -1,4 +1,4 @@
-import { scriptDefinitions as definitionsOf } from "@memoriaengine/runtime/scripts";
+import { scriptDefinitions as definitionsOf } from "@memoriaengine/scripting";
 import { createField, mapOf } from "../src/presentation/fieldExtension.ts";
 import { facingYaw, tileCentre } from "../src/presentation/space.ts";
 import "../src/presentation/page.css";

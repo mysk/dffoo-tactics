@@ -1,5 +1,5 @@
-import type { Vec3 } from "@memoriaengine/runtime";
-import { Script } from "@memoriaengine/runtime/scripts";
+import type { Vec3 } from "@memoriaengine/math";
+import { Script } from "@memoriaengine/scripting";
 import { ActionPlayer } from "../src/presentation/actionPlayer.ts";
 import { shows } from "../src/presentation/actions.ts";
 import { Ending } from "../src/presentation/ending.ts";

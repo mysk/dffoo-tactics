@@ -21,8 +21,12 @@
   "dependencies": {
     "@memoriaengine/engine": "link:../memoria/packages/engine",
     "@memoriaengine/formats": "link:../memoria-formats",
+    "@memoriaengine/graphics": "link:../memoria/packages/graphics",
     "@memoriaengine/interface": "link:../memoria/packages/interface",
-    "@memoriaengine/runtime": "link:../memoria/packages/runtime"
+    "@memoriaengine/math": "link:../memoria/packages/math",
+    "@memoriaengine/project": "link:../memoria/packages/project",
+    "@memoriaengine/runtime": "link:../memoria/packages/runtime",
+    "@memoriaengine/scripting": "link:../memoria/packages/scripting"
   },
   "devDependencies": {
     "@memoriaengine/memoria": "link:../memoria/packages/memoria",

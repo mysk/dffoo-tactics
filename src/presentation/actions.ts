@@ -1,4 +1,4 @@
-import type { Vec3 } from "@memoriaengine/runtime";
+import type { Vec3 } from "@memoriaengine/math";
 
 /**
  * How each ability is shown, with the motions and effects the characters came with. The times are updates from the

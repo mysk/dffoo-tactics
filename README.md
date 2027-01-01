@@ -32,7 +32,7 @@ On its turn a unit can move once and act once, in either order. Then choose whic
 ## Developing it
 
 This repository holds the game's source and, at its root, the build that GitHub Pages serves. The game is made with
-[Memoria](https://github.com/memoriaengine/memoria) 0.8.2 and its [formats](https://github.com/memoriaengine/formats)
+[Memoria](https://github.com/memoriaengine/memoria) 0.10.0 and its [formats](https://github.com/memoriaengine/formats)
 plugins, which are linked from checkouts beside this folder: `../memoria`, with its packages built, and
 `../memoria-formats`. It needs Node 24, pnpm, and a browser with WebGL 2.
 

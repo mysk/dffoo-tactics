@@ -6,7 +6,7 @@ import {
   loadIndexedEffect,
   loadStripBank,
 } from "@memoriaengine/formats/xf1g";
-import type { Vec3 } from "@memoriaengine/runtime";
+import type { Vec3 } from "@memoriaengine/math";
 import {
   chest,
   effectBanks,

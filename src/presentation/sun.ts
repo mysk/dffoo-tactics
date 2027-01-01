@@ -1,4 +1,4 @@
-import type { Mat4, Vec3 } from "@memoriaengine/runtime";
+import type { Mat4, Vec3 } from "@memoriaengine/math";
 
 export const unit = ([x, y, z]: Vec3): Vec3 => {
   const length = Math.hypot(x, y, z);

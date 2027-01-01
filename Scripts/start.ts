@@ -1,4 +1,4 @@
-import { Script } from "@memoriaengine/runtime/scripts";
+import { Script } from "@memoriaengine/scripting";
 import { progress, reached } from "../src/progress.ts";
 
 /** Holds nothing, so that the game is up at once and the loading screen with it. The battle is loaded under that. */

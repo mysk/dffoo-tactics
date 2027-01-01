@@ -10,8 +10,8 @@ import {
   type SceneCharacter,
   type SceneRenderer,
 } from "@memoriaengine/formats/g1m";
-import type { Vec3 } from "@memoriaengine/runtime";
-import type { EntityHandle } from "@memoriaengine/runtime/scripts";
+import type { Vec3 } from "@memoriaengine/math";
+import type { EntityHandle } from "@memoriaengine/scripting";
 import { climb } from "../tactics/movement.ts";
 import { footing, sideHeight, toward, type Direction, type FieldMap, type Tile } from "../tactics/map.ts";
 import { smokesAfter } from "./actions.ts";

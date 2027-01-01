@@ -1,4 +1,4 @@
-import type { Script } from "@memoriaengine/runtime/scripts";
+import type { Script } from "@memoriaengine/scripting";
 import type { Skillset } from "../tactics/abilities.ts";
 import { allSounds, falling, heard, landing, steps, taps, voices, type Track } from "./sounds.ts";
 

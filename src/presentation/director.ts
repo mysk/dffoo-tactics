@@ -1,4 +1,4 @@
-import type { Vec3 } from "@memoriaengine/runtime";
+import type { Vec3 } from "@memoriaengine/math";
 import type { FieldMap } from "../tactics/map.ts";
 import type { Shot } from "./actions.ts";
 import { sizeOf } from "./boardRenderer.ts";

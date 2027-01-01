@@ -1,6 +1,7 @@
 import { sceneRendering, type SceneRenderer } from "@memoriaengine/formats/g1m";
 import { createFactoryRandom } from "@memoriaengine/formats/xf1g";
-import type { ContentReader, Mat4, Runtime, RuntimeExtension } from "@memoriaengine/runtime";
+import type { ContentReader, Runtime, RuntimeExtension } from "@memoriaengine/runtime";
+import type { Mat4 } from "@memoriaengine/math";
 import { readMap, type FieldMap, type MapData } from "../tactics/map.ts";
 import { effectSockets } from "./actions.ts";
 import { BoardRenderer } from "./boardRenderer.ts";
@@ -75,8 +76,8 @@ class FieldExtension implements RuntimeExtension {
     this.dusk = this.#dusk = 0;
     this.pull = boardPull;
     this.map = mapOf(scene.id);
-    this.board = this.map && new BoardRenderer(runtime.context, this.map);
-    this.#weather = this.map?.mood.weather ? new Weather(runtime.context, this.map, lastingRandom()) : undefined;
+    this.board = this.map && new BoardRenderer(runtime.device, this.map);
+    this.#weather = this.map?.mood.weather ? new Weather(runtime.device, this.map, lastingRandom()) : undefined;
     this.#load();
   }
 
@@ -91,33 +92,37 @@ class FieldExtension implements RuntimeExtension {
     this.scene.prepare(world);
   }
 
-  draw(
-    runtime: Runtime,
-    { viewProjection, eye, right, up, view, near, far }: Parameters<NonNullable<RuntimeExtension["draw"]>>[1],
-  ) {
+  draw(runtime: Runtime, shown: Parameters<NonNullable<RuntimeExtension["draw"]>>[1]) {
+    const { viewProjection, eye, right, up, view, near, far } = shown;
     const { scene, board } = this;
     const lights = scene.stage?.lights?.stage;
-    const frame = board && (this.#frame ??= new LitFrame(runtime.context));
-    let draws = frame?.begin(() => board!.drawShade() + scene.drawCharacters(sunCamera, sunEye, [], { lights })) ?? 0;
+    const lit = board && (this.#frame ??= new LitFrame(runtime.device));
+    const begun = lit?.begin(shown, (frame) => {
+      scene.setFrame(frame);
+      return board!.drawShade(frame) + scene.drawCharacters(sunCamera, sunEye, [], { lights });
+    });
+    const frame = begun?.frame ?? shown;
+    let draws = begun?.draws ?? 0;
     const bounds: Parameters<SceneRenderer["drawCharacters"]>[2] = [];
+    scene.setFrame(frame);
     scene.setView(viewProjection, eye, right, up, view, near, far);
     draws += scene.drawProps(viewProjection, false);
     draws += scene.drawStage(viewProjection, false);
     draws += scene.drawStage(viewProjection, true);
-    draws += board?.draw(viewProjection, eye, right) ?? 0;
+    draws += board?.draw(frame, viewProjection, nearer(viewProjection, near, far, 0.0015), eye, right) ?? 0;
     // Only the scenery darkens. Those who act and those struck keep all of their light.
-    if (frame && this.#dusk > 0.004) draws += frame.dim(this.#dusk);
+    if (lit && this.#dusk > 0.004) draws += lit.dim(this.#dusk);
     const { rings } = this;
     draws += scene.sceneEffects.draw(nearer(viewProjection, near, far, 0.012), (handle) => rings.has(handle));
     draws += scene.drawCharacters(viewProjection, eye, bounds, { lights });
-    // A character without bones leaves this input whole numbers, which the engine's own meshes cannot be drawn with.
-    runtime.context.vertexAttrib4f(3, 0, 0, 0, 1);
-    draws += board?.drawOver(viewProjection, right, up) ?? 0;
+    draws += board?.drawOver(frame, viewProjection, right, up) ?? 0;
     draws += scene.drawProps(viewProjection, true);
-    if (frame) draws += frame.show(viewProjection, board!.time, board!.half, 1 - this.#dusk, this.map!.mood.light);
+    if (lit) draws += lit.show(viewProjection, board!.time, board!.half, 1 - this.#dusk, this.map!.mood.light);
     // Effects are light themselves, painted as they are to be seen: the field's own does not fall on them.
+    scene.setFrame(shown);
     draws +=
       this.#weather?.draw(
+        shown,
         nearer(viewProjection, near, far, 0.012),
         scene.sceneEffects["host"].view(),
         eye,
@@ -125,6 +130,21 @@ class FieldExtension implements RuntimeExtension {
       ) ?? 0;
     draws += scene.sceneEffects.draw(nearer(viewProjection, near, far, this.pull), (handle) => !rings.has(handle));
     return { draws, bounds };
+  }
+
+  /** What was held on the device went with it. */
+  deviceLost() {
+    this.#frame = undefined;
+  }
+
+  /** Makes the board again as it stood. The weather and the scene's renderer see to their own. */
+  deviceRestored(runtime: Runtime) {
+    const { board, map } = this;
+    if (!board || !map) return;
+    const { marks, arrows, edged, time, feet, life } = board;
+    this.board = Object.assign(new BoardRenderer(runtime.device, map), { marks, arrows, edged, time, feet, life });
+    const content = this.#content;
+    return content?.readResource ? this.board.load((name) => content.readResource!(name)) : undefined;
   }
 
   async ready() {

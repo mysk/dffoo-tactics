@@ -1,5 +1,5 @@
 import type { RuntimeExtension } from "@memoriaengine/runtime";
-import type { ScriptScene } from "@memoriaengine/runtime/scripts";
+import type { ScriptScene } from "@memoriaengine/scripting";
 
 export const scriptDefinitions: ReadonlyMap<string, object>;
 export function runtimeExtensions(): RuntimeExtension[];

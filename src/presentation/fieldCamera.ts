@@ -1,5 +1,5 @@
-import type { Vec3 } from "@memoriaengine/runtime";
-import type { EntityHandle } from "@memoriaengine/runtime/scripts";
+import type { Vec3 } from "@memoriaengine/math";
+import type { EntityHandle } from "@memoriaengine/scripting";
 
 const radians = Math.PI / 180;
 /** How far down it looks at the board, in degrees: from the lowest it goes to the highest, and where it begins. */

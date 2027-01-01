@@ -14,12 +14,24 @@ importers:
       '@memoriaengine/formats':
         specifier: link:../memoria-formats
         version: link:../memoria-formats
+      '@memoriaengine/graphics':
+        specifier: link:../memoria/packages/graphics
+        version: link:../memoria/packages/graphics
       '@memoriaengine/interface':
         specifier: link:../memoria/packages/interface
         version: link:../memoria/packages/interface
+      '@memoriaengine/math':
+        specifier: link:../memoria/packages/math
+        version: link:../memoria/packages/math
+      '@memoriaengine/project':
+        specifier: link:../memoria/packages/project
+        version: link:../memoria/packages/project
       '@memoriaengine/runtime':
         specifier: link:../memoria/packages/runtime
         version: link:../memoria/packages/runtime
+      '@memoriaengine/scripting':
+        specifier: link:../memoria/packages/scripting
+        version: link:../memoria/packages/scripting
     devDependencies:
       '@memoriaengine/memoria':
         specifier: link:../memoria/packages/memoria

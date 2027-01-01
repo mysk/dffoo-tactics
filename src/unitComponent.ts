@@ -1,4 +1,4 @@
-import { registerComponent } from "@memoriaengine/runtime";
+import { registerComponent } from "@memoriaengine/project";
 import { elements, resistances, skillsets, type Element, type Resistance, type Skillset } from "./tactics/abilities.ts";
 import type { Direction } from "./tactics/map.ts";
 
@@ -35,7 +35,7 @@ export type UnitComponent = {
 };
 export const traits = ["none", "volatile", "flying", "wrathful", "orb", "returning"] as const;
 export type Trait = (typeof traits)[number];
-declare module "@memoriaengine/runtime" {
+declare module "@memoriaengine/project" {
   interface ComponentTypes {
     unit: UnitComponent;
   }
