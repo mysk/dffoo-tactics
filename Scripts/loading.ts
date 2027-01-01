@@ -1,5 +1,7 @@
 import { Script } from "@memoriaengine/runtime/scripts";
-import { pictures, tips } from "../src/presentation/loading.ts";
+import { pictures } from "../src/presentation/loading.ts";
+import { progress } from "../src/progress.ts";
+import { levelOf, levels } from "../src/tactics/levels.ts";
 import { taps } from "../src/presentation/sounds.ts";
 import { gains, mutedIn, nameOf } from "../src/presentation/soundscape.ts";
 
@@ -31,7 +33,8 @@ export class Loading extends Script {
   #left = parts;
   #ready = false;
   #updates = 0;
-  #tip = Math.floor(Math.random() * tips.length);
+  /** Which of a battle's tips is shown, as a share of them. */
+  #tip = Math.random();
 
   onStart() {
     const { loading } = this.game;
@@ -80,8 +83,9 @@ export class Loading extends Script {
     ui.bind("plate-shown", () => !this.#title && !this.#ready);
     ui.bind("title-level", () => this.#left / parts);
     ui.bind("title-start", () => (this.#title ? 0.65 - 0.35 * Math.cos((this.#updates / pulse) * 2 * Math.PI) : 0));
-    ui.bind("loading-place", () => "Green Field");
-    ui.bind("loading-tip", () => tips[this.#tip]);
+    const battle = () => levelOf(progress.heading) ?? levels[0];
+    ui.bind("loading-place", () => battle().name);
+    ui.bind("loading-tip", () => battle().tips[Math.floor(this.#tip * battle().tips.length)]);
   }
 
   onUpdate() {

@@ -48,6 +48,9 @@ export const heard: Record<string, Cues> = {
   haste: { sounds: [cue(1, "irongiant_haste")] },
   flurry: { sounds: [cue(1, "irongiant_hacking")], says: [cue(1, "irongiant_voice_berserk")] },
 };
+// Those that later battles add are heard as the ones they are shown as.
+heard.miasma = heard["blood-sword"];
+heard.blast = heard.strike;
 
 /** What a unit says: one of them each time. */
 type Voice = {
@@ -88,6 +91,7 @@ export const voices: Record<Exclude<Skillset, "none">, Voice> = {
   },
   goblin: enemy("goblin"),
   skeleton: enemy("skeleton"),
+  wraith: enemy("skeleton"),
   giant: enemy("irongiant"),
 };
 

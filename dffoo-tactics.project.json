@@ -15,6 +15,13 @@
   "assets": [],
   "scenes": [
     { "id": "start", "file": "Scenes/start.scene.json" },
-    { "id": "green-field", "file": "Scenes/green-field.scene.json" }
+    { "id": "green-field", "file": "Scenes/green-field.scene.json" },
+    { "id": "hillside-road", "file": "Scenes/hillside-road.scene.json" },
+    { "id": "marsh-crossing", "file": "Scenes/marsh-crossing.scene.json" },
+    { "id": "volcanic-cave", "file": "Scenes/volcanic-cave.scene.json" },
+    { "id": "ruined-aqueduct", "file": "Scenes/ruined-aqueduct.scene.json" },
+    { "id": "crystal-sanctum", "file": "Scenes/crystal-sanctum.scene.json" },
+    { "id": "night-ramparts", "file": "Scenes/night-ramparts.scene.json" },
+    { "id": "dimensions-end", "file": "Scenes/dimensions-end.scene.json" }
   ]
 }

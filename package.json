@@ -7,6 +7,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "provision": "node tools/provision.mjs",
+    "levels": "node tools/levels.mjs",
     "edit": "memoria edit",
     "check": "memoria check",
     "build": "node tools/build.mjs",

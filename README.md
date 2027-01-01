@@ -97,6 +97,47 @@ begins, and poison takes a tenth of a unit's HP. The battle ends once one side h
 What a unit is under shows over its head with ETERNA's own icons. The ring under the feet of whoever's turn it is, is
 ETERNA's too.
 
+## Battles
+
+There are eight, one after another. Winning one opens the next, and the game starts again from the last one reached
+(it is kept in the browser's storage). After the eighth it goes back to the first.
+
+|     | Battle         | What is new                                                                                      |
+| --- | -------------- | ------------------------------------------------------------------------------------------------ |
+| 1   | Green Field    | The first battle                                                                                 |
+| 2   | Hillside Road  | Scouts: quick goblins that come round the sides                                                  |
+| 3   | Marsh Crossing | Resistance: warded goblins take half from the elements, armoured skeletons half from blows       |
+| 4   | Volcanic Cave  | Sappers: once hurt a fuse burns for 3 of their turns, then they blast every tile beside them     |
+| 5   | Ruined Aqueduct     | Harriers: they fly, so water, heights and units in the way do not slow them                      |
+| 6   | Crystal Sanctum   | EX: a gauge fills as a unit acts (25) and is hurt (10). Full, its next ability does 50% more     |
+| 7   | Night Ramparts     | Wrath: the Iron Colossus strikes back as it passes half and a fifth of its HP                    |
+| 8   | Dimension's End     | The orb, Guards that come back, and Burst: there a full gauge makes the next ability do 150% more |
+
+At Dimension's End the Warden's orb goes down by one after each turn of the party's and up by two after a turn in which it
+was struck on its weakness, from the side or from behind. At nothing the Warden rages: Shout, Haste and a turn at
+once. Guards that fell come back at their posts with half their HP nine turns later, for as long as another enemy
+stands.
+
+The party gains 5% HP and Power for each battle after the first, and the enemies 10%. How hard this makes each battle
+has not been tried by playing them through.
+
+- `src/tactics/levels.ts`: the order of the battles, their names and tips, and the numbers of the rules above.
+- `Config/levels.json`: who is in battles 2 to 8 and where. A `kind` is one of the first battle's units with some of
+  its `unit` properties changed, so another character is put in by adding a kind and naming it in a battle.
+- `npm run levels` writes `Scenes/<battle>.scene.json` from that and from the first battle's scene, and lists them in
+  the project (`tools/levels.mjs`). Do not edit those scenes by hand; the first battle's is the one to edit.
+- `Config/Maps/<battle>.json`: each battle's field. Its `mood` is what the field's light is multiplied by (red, green, blue) and whether the
+  meadow's weather is over it: the cave is red, the ramparts are in the dark. The ground and the scenery are the
+  meadow's in every battle.
+
+For now a **Skip battle** button under the camera's goes to the next battle as if this one were won. It is temporary:
+to take it out, remove the `skip` panel from `Scenes/green-field.scene.json`, run `npm run levels`, and remove
+`screen.on("skip", …)` from `Scripts/field.ts`.
+
+`memoria play` has commands for trying them: `Go to battle(number)`, `Win the battle`, `Lose the battle`,
+`Hurt enemies(share, named)` and `Settle`, which waits and keeps the way the unit faces. In it the game only goes on
+between its `--steps`, so give many short ones (`--steps 10`) and not one long one.
+
 ## Where things are
 
 - `Config/Maps/green-field.json`: the field, as rows of heights, ground, ramps and scenery. A `.` in the ground is

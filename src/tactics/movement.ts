@@ -11,7 +11,8 @@ import {
   type Tile,
 } from "./map.ts";
 
-export type Mover = Place & { team: string; move: number; jump: number };
+/** One that flies is stopped by no height, wades through nothing and goes over its foes. */
+export type Mover = Place & { team: string; move: number; jump: number; flying?: boolean };
 type Occupant = Place & { team: string };
 /** A tile a unit can get to, what it costs, and the tile it is reached from. */
 export type Reached = { tile: Tile; cost: number; from?: Reached };
@@ -50,9 +51,9 @@ export function explore(map: FieldMap, mover: Mover, others: readonly Occupant[]
     for (const direction of directions) {
       const tile = map.at(here.tile.x + steps[direction][0], here.tile.z + steps[direction][1]);
       if (!tile || footing(map, { ...tile, size }) === undefined) continue;
-      if (taken([{ ...tile, size }]).some((place) => foes.has(place))) continue;
-      if (Math.abs(rise(here.tile, tile)) > mover.jump) continue;
-      const cost = here.cost + enterCost(tile);
+      if (!mover.flying && taken([{ ...tile, size }]).some((place) => foes.has(place))) continue;
+      if (!mover.flying && Math.abs(rise(here.tile, tile)) > mover.jump) continue;
+      const cost = here.cost + (mover.flying ? 1 : enterCost(tile));
       if (cost > limit || cost >= (best.get(tile)?.cost ?? Infinity)) continue;
       const reached = { tile, cost, from: here };
       best.set(tile, reached);

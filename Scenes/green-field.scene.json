@@ -144,7 +144,9 @@
           "weak": "none",
           "skills": "ramza",
           "gait": "run",
-          "portrait": "Textures/stl_chara_event_00000114.g1t.dz"
+          "portrait": "Textures/stl_chara_event_00000114.g1t.dz",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     },
@@ -207,7 +209,9 @@
           "weak": "none",
           "skills": "agrias",
           "gait": "run",
-          "portrait": "Textures/stl_chara_event_00000400.g1t.dz"
+          "portrait": "Textures/stl_chara_event_00000400.g1t.dz",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     },
@@ -270,7 +274,9 @@
           "weak": "none",
           "skills": "shantotto",
           "gait": "patter",
-          "portrait": "Textures/stl_chara_event_00000081.g1t.dz"
+          "portrait": "Textures/stl_chara_event_00000081.g1t.dz",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     },
@@ -325,7 +331,9 @@
           "weak": "wind",
           "skills": "goblin",
           "gait": "goblin",
-          "portrait": "Interface/Enemies/goblin.g1t"
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     },
@@ -380,7 +388,9 @@
           "weak": "wind",
           "skills": "goblin",
           "gait": "goblin",
-          "portrait": "Interface/Enemies/goblin.g1t"
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     },
@@ -435,7 +445,9 @@
           "weak": "holy",
           "skills": "skeleton",
           "gait": "skeleton",
-          "portrait": "Interface/Enemies/skeleton.g1t"
+          "portrait": "Interface/Enemies/skeleton.g1t",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     },
@@ -490,7 +502,9 @@
           "weak": "ice",
           "skills": "giant",
           "gait": "giant",
-          "portrait": "Interface/Enemies/iron-giant.g1t"
+          "portrait": "Interface/Enemies/iron-giant.g1t",
+          "resists": "none",
+          "trait": "none"
         }
       ]
     }
@@ -1983,6 +1997,65 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "panel",
+        "name": "skip",
+        "at": [
+          -16,
+          100
+        ],
+        "size": [
+          120,
+          34
+        ],
+        "anchor": [
+          1,
+          0
+        ],
+        "shown": "field-shown",
+        "children": [
+          {
+            "kind": "button",
+            "name": "skip-battle",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              120,
+              34
+            ],
+            "event": "skip",
+            "scale": 0.92,
+            "children": [
+              {
+                "kind": "text",
+                "name": "name",
+                "at": [
+                  0,
+                  -11
+                ],
+                "size": [
+                  120,
+                  20
+                ],
+                "align": "c",
+                "fontSize": 16,
+                "glyph": [
+                  16,
+                  16
+                ],
+                "colour": "#ffffff",
+                "line": true,
+                "text": "Skip battle",
+                "touch": false
+              }
+            ]
+          }
+        ],
+        "fill": "#7a3b12e8",
+        "radius": 8
       },
       {
         "kind": "panel",
@@ -4405,7 +4478,7 @@
                 ],
                 "colour": "#ffffff",
                 "line": true,
-                "text": "Play again",
+                "bind": "again-name",
                 "at": [
                   30,
                   -10

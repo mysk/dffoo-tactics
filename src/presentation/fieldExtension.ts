@@ -1,7 +1,6 @@
 import { sceneRendering, type SceneRenderer } from "@memoriaengine/formats/g1m";
 import { createFactoryRandom } from "@memoriaengine/formats/xf1g";
 import type { ContentReader, Mat4, Runtime, RuntimeExtension } from "@memoriaengine/runtime";
-import mapData from "../../Config/Maps/green-field.json";
 import { readMap, type FieldMap, type MapData } from "../tactics/map.ts";
 import { effectSockets } from "./actions.ts";
 import { BoardRenderer } from "./boardRenderer.ts";
@@ -10,7 +9,12 @@ import { sunCamera, sunEye } from "./sun.ts";
 import { Weather } from "./weather.ts";
 
 const id = "dffoo-tactics-field";
-const maps: Record<string, MapData> = { "green-field": mapData as unknown as MapData };
+/** The map of each battle, by the name of its scene. */
+const maps: Record<string, MapData> = Object.fromEntries(
+  Object.entries(import.meta.glob<MapData>("../../Config/Maps/*.json", { eager: true, import: "default" })).map(
+    ([path, map]) => [path.replace(/^.*\/|\.json$/g, ""), map],
+  ),
+);
 /** The board of a scene, where it is a battlefield. */
 export const mapOf = (scene: string): FieldMap | undefined => maps[scene] && readMap(maps[scene]);
 
@@ -72,7 +76,7 @@ class FieldExtension implements RuntimeExtension {
     this.pull = boardPull;
     this.map = mapOf(scene.id);
     this.board = this.map && new BoardRenderer(runtime.context, this.map);
-    this.#weather = this.map && new Weather(runtime.context, this.map, lastingRandom());
+    this.#weather = this.map?.mood.weather ? new Weather(runtime.context, this.map, lastingRandom()) : undefined;
     this.#load();
   }
 
@@ -110,7 +114,7 @@ class FieldExtension implements RuntimeExtension {
     runtime.context.vertexAttrib4f(3, 0, 0, 0, 1);
     draws += board?.drawOver(viewProjection, right, up) ?? 0;
     draws += scene.drawProps(viewProjection, true);
-    if (frame) draws += frame.show(viewProjection, board!.time, board!.half, 1 - this.#dusk);
+    if (frame) draws += frame.show(viewProjection, board!.time, board!.half, 1 - this.#dusk, this.map!.mood.light);
     // Effects are light themselves, painted as they are to be seen: the field's own does not fall on them.
     draws +=
       this.#weather?.draw(
@@ -131,7 +135,7 @@ class FieldExtension implements RuntimeExtension {
     const content = this.#content;
     if (!this.board || !content?.readResource) return;
     const read = (name: string) => content.readResource!(name);
-    this.#loading = Promise.all([this.board.load(read), this.#weather!.load(read)]).then(() => {});
+    this.#loading = Promise.all([this.board.load(read), this.#weather?.load(read)]).then(() => {});
   }
 }
 

@@ -37,6 +37,7 @@ uniform mat4 uWorld, uSunCamera;
 uniform vec4 uView; // the part of the display drawn to
 uniform vec2 uSize;
 uniform vec3 uSun;
+uniform vec3 uMood; // what the light of this field is multiplied by
 uniform float uTime, uShadeTexel, uHalf, uGlowing;
 uniform float uNear; // the pixels one unit takes up at a distance of one
 out vec4 fragment;
@@ -118,6 +119,8 @@ void main() {
   float away = length(max(abs(world.xz) - uHalf, 0.0));
   colour = mix(colour, vec3(0.72, 0.82, 0.86), 0.55 * uGlowing * (1.0 - exp(-away / 2400.0)));
   colour += uGlowing * texture(uGlow, at).rgb * vec3(0.4, 0.37, 0.3);
+
+  colour *= uMood;
 
   vec2 corner = view - 0.5;
   colour *= 1.0 - 0.18 * pow(dot(corner, corner) * 1.5, 1.6);

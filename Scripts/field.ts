@@ -15,9 +15,24 @@ import { facingYaw, groundAt, tileAlong, tileSize } from "../src/presentation/sp
 import { recovers, suffering } from "../src/presentation/sounds.ts";
 import { Soundscape } from "../src/presentation/soundscape.ts";
 import { UnitView } from "../src/presentation/unitView.ts";
+import { progress, reach } from "../src/progress.ts";
 import {
-  abilities,
+  exAfter,
+  exBoost,
+  exFull,
+  exGains,
+  fuseTurns,
+  levelAfter,
+  levelOf,
+  levels,
+  orbAfter,
+  returnsAfter,
+  wrathsPassed,
+  type Level,
+} from "../src/tactics/levels.ts";
+import {
   aimable,
+  blast,
   damage,
   distance,
   left,
@@ -25,6 +40,7 @@ import {
   plan,
   poisonDamage,
   shareOut,
+  sideStruck,
   skillsets,
   statusNames,
   struck,
@@ -45,7 +61,7 @@ import {
   type Tile,
 } from "../src/tactics/map.ts";
 import { approach, destinations, pathTo, type Reached } from "../src/tactics/movement.ts";
-import { forecast, nextTurn, turnCost } from "../src/tactics/turns.ts";
+import { forecast, fullCharge, nextTurn, turnCost } from "../src/tactics/turns.ts";
 import type { UnitComponent } from "../src/unitComponent.ts";
 
 type Unit = Omit<UnitComponent, "type"> &
@@ -57,6 +73,17 @@ type Unit = Omit<UnitComponent, "type"> &
     view: UnitView;
     maxMp: number;
     gauge: Gauge;
+    flying: boolean;
+    boost: number;
+    /** Its own turns before it goes off, or none while its fuse is not lit. */
+    fuse: number;
+    /** Its EX gauge, and how many times it has filled it. */
+    ex: number;
+    filled: number;
+    /** How many of the shares of its HP it has struck back at. */
+    wraths: number;
+    /** The turn it fell in. */
+    downAt: number;
     /** The update each of its statuses came at. */
     since: Partial<Record<Status, number>>;
   };
@@ -126,6 +153,11 @@ export class Field extends Script {
   static single = true;
 
   #map!: FieldMap;
+  #level?: Level;
+  /** The units as the battle begins. */
+  #starts: Unit[] = [];
+  /** The orb of the one that bears one, and whether it has been struck as it asks since the party's last turn. */
+  #orb?: { bearer: Unit; count: number; met: boolean };
   #camera!: FieldCamera;
   #units: Unit[] = [];
   #active?: Unit;
@@ -172,6 +204,8 @@ export class Field extends Script {
     const field = fieldOf(this.runtime);
     if (!field.map) throw new Error(`${this.scene.data.name} has no map.`);
     this.#map = field.map;
+    this.#level = levelOf(this.scene.data.id);
+    progress.heading = this.scene.data.id;
     const canvas = this.#viewport;
     this.#sound = new Soundscape(this.game.audio, canvas.ownerDocument.defaultView!, this.signal);
     // The music is already heard over the loading screen.
@@ -196,9 +230,12 @@ export class Field extends Script {
       };
       view.onGone = () => this.#player.smoke(view);
       const life = { hp, mp, maxHp: hp, maxMp: mp, statuses: {}, since: {} };
-      this.#units.push({ ...rest, ...life, id: entity.id, name: entity.name, ct: 0, view, gauge });
+      const more = { flying: unit.trait === "flying", boost: 1, fuse: 0, ex: 0, filled: 0, wraths: 0, downAt: 0 };
+      this.#units.push({ ...rest, ...life, ...more, id: entity.id, name: entity.name, ct: 0, view, gauge });
     }
-    const starts = this.#units.map((unit) => ({ ...unit }));
+    const starts = (this.#starts = this.#units.map((unit) => ({ ...unit })));
+    const bearer = this.#units.find(({ trait }) => trait === "orb");
+    if (bearer && this.#level?.orb) this.#orb = { bearer, count: this.#level.orb, met: false };
     this.#player = new ActionPlayer(field.scene);
     field.rings = this.#player.rings;
     this.#director = new Director(this.#camera, this.#map, () => this.#living.map(({ view }) => view));
@@ -222,6 +259,7 @@ export class Field extends Script {
     // What is drawn first is slow to come: the loading screen stays until it has been.
     this.game.loading.gate(() => ({ ready: this.#updates >= settles && !this.game.find<() => boolean>("title")?.() }));
     this.#bindInterface();
+    this.#debugs();
     canvas.addEventListener(
       "wheel",
       (event) => {
@@ -232,8 +270,9 @@ export class Field extends Script {
       },
       { passive: false, signal: this.signal },
     );
+    // A battle that fails is told of, as a script's own hooks are.
     this.#battles(starts).catch((error) => {
-      if (!this.signal.aborted) throw error;
+      if (!this.signal.aborted) this.game.reportError(error);
     });
   }
 
@@ -311,7 +350,15 @@ export class Field extends Script {
       this.#result = result;
       this.#hint = "";
       await this.#end(result);
+      if (result === "Victory" && this.#level) {
+        // The battle after this one, or the first again once the last is won. It is where the game next starts.
+        const next = levelAfter(this.#level.id) ?? levels[0];
+        reach(this.game.storage, next.id);
+        this.game.loadScene(next.id);
+        return;
+      }
       this.#result = undefined;
+      if (this.#orb) Object.assign(this.#orb, { count: this.#level?.orb, met: false });
       this.#turns = this.#stripped = 0;
       this.#strip = new TurnStrip();
       this.#units.forEach((unit, index) => {
@@ -344,6 +391,68 @@ export class Field extends Script {
     this.#ending.leave();
   }
 
+  /** What those who make the game may do to a battle, from Editor's Debug tab or a play session. */
+  #debugs() {
+    const { debug } = this.game;
+    const ends = (side: Unit["team"]) => () => {
+      if (!this.#choosing || this.#aim) return "Wait for a turn of the party's, with nothing aimed.";
+      for (const unit of this.#living.filter(({ team }) => team === side)) {
+        unit.hp = 0;
+        unit.view.fall();
+      }
+      this.#give({ kind: "no" });
+      return `The ${side} has fallen.`;
+    };
+    debug.command("Win the battle", ends("enemy"), { description: "Fells every enemy." });
+    debug.command("Lose the battle", ends("party"), { description: "Fells the party." });
+    debug.command(
+      "Hurt enemies",
+      (share = 0.5, named = "") => {
+        const by = this.#active;
+        if (!by || !this.#choosing || this.#aim) return "Wait for a turn of the party's, with nothing aimed.";
+        const hurt = this.#living.filter(({ team, name }) => team === "enemy" && name.includes(named));
+        for (const unit of hurt) {
+          this.#hurt(unit, Math.ceil(unit.maxHp * share), false);
+          this.#strike(unit, false);
+          void this.#strikesBack(unit, by);
+        }
+        return hurt.map(({ name, hp }) => `${name} ${hp}`).join(", ");
+      },
+      { description: "Takes a share of their HP from the enemies whose names hold a text, as a blow of whoever's turn it is." },
+    );
+    debug.command(
+      "Settle",
+      () => {
+        if (!this.#commands || this.#aim) return "Wait for a turn of the party's, with nothing aimed.";
+        this.#give({ kind: "yes" });
+        return this.#facing ? "Faces as it stands." : "Waits.";
+      },
+      { description: "Answers yes for whoever's turn it is: waits, and then keeps the way it faces." },
+    );
+    debug.command(
+      "Go to battle",
+      (number = 1) => {
+        const level = levels[number - 1];
+        if (!level) return `There are ${levels.length} battles.`;
+        reach(this.game.storage, level.id);
+        this.game.loadScene(level.id);
+        return level.name;
+      },
+      { description: "Goes to a battle by its number, and keeps it as where the game starts." },
+    );
+    debug.watch("battle", () => `${levels.indexOf(this.#level!) + 1}: ${this.#level?.name}`);
+    debug.watch("turn", () => `${this.#turns}: ${this.#active?.name ?? ""}. ${this.#hint}`);
+    debug.watch("result", () => this.#result ?? "");
+    debug.watch("again", () => (this.#ending.asks ? "asks" : ""));
+    debug.watch("orb", () => this.#orb?.count ?? "");
+    debug.watch("party", () =>
+      this.#units.filter(({ team }) => team === "party").map(({ name, hp, ex, boost }) => `${name} ${hp} EX ${ex} x${boost}`).join(", "),
+    );
+    debug.watch("enemies", () =>
+      this.#units.filter(({ team }) => team === "enemy").map(({ name, hp, fuse }) => `${name} ${hp}${fuse ? ` fuse ${fuse}` : ""}`).join(", "),
+    );
+  }
+
   /** One of the party that still stands says something. */
   #speaks(kind: "starts" | "wins") {
     const party = this.#living.filter(({ team }) => team === "party");
@@ -360,16 +469,99 @@ export class Field extends Script {
       this.#turns++;
       unit.mp = Math.min(unit.maxMp, unit.mp + mpGain);
       this.#inspected = undefined;
+      await this.#comeBack();
       const did =
-        (await this.#suffer(unit)) || (await this.#numb(unit))
+        (await this.#suffer(unit)) || (await this.#numb(unit)) || (await this.#goesOff(unit))
           ? { moved: false, acted: false }
           : unit.team === "party"
             ? await this.#playerTurn(unit)
             : await this.#enemyTurn(unit);
       wearOff(unit);
       unit.ct -= turnCost(did.moved, did.acted);
+      if (unit.team === "party") await this.#orbTurns();
     }
     return this.#stands("party") ? "Victory" : "Defeat";
+  }
+
+  /** A lit fuse burns down by a turn. Answers true where its bearer goes off, which fells it. */
+  async #goesOff(unit: Unit): Promise<boolean> {
+    if (!unit.fuse) return false;
+    await this.#pause(30);
+    if (--unit.fuse) {
+      this.#rise(unit, { word: `Fuse ${unit.fuse}` });
+      await this.#pause(36);
+      return false;
+    }
+    await this.#use(unit, blast, this.#map.at(unit.x, unit.z)!);
+    unit.hp = 0;
+    unit.downAt = this.#turns;
+    this.#strike(unit, true);
+    await this.#pause(110);
+    return true;
+  }
+
+  /** Those that come back do, a while after they fell, for as long as one that does not still stands. */
+  async #comeBack() {
+    if (!this.#living.some(({ team, trait }) => team === "enemy" && trait !== "returning")) return;
+    for (const unit of this.#units) {
+      if (unit.trait !== "returning" || unit.hp > 0 || this.#turns - unit.downAt < returnsAfter) continue;
+      const { x, z, facing } = this.#starts.find(({ id }) => id === unit.id)!;
+      const home = { x, z, size: unit.size };
+      if (this.#living.some((other) => places(home).some((place) => covers(other, place)))) continue;
+      Object.assign(unit, { x, z, facing, hp: Math.ceil(unit.maxHp / 2), ct: 0, statuses: {}, since: {} });
+      unit.view.rise();
+      unit.view.place(this.#map.at(x, z)!, facing);
+      this.#rise(unit, { word: "Returns" });
+      await this.#pause(50);
+    }
+  }
+
+  /** The orb after a turn of the party's. At nothing its bearer rages, and the orb is as it began. */
+  async #orbTurns() {
+    const orb = this.#orb;
+    if (!orb || orb.bearer.hp <= 0 || !this.#stands("party")) return;
+    orb.count = Math.max(0, orbAfter(orb.count, orb.met));
+    orb.met = false;
+    const { bearer } = orb;
+    this.#rise(bearer, { word: `Orb ${orb.count}` });
+    await this.#pause(40);
+    if (orb.count) return;
+    bearer.statuses = { ...bearer.statuses, shout: 3, haste: 3 };
+    bearer.since.shout = bearer.since.haste = this.#updates;
+    bearer.ct = Math.max(bearer.ct, fullCharge);
+    orb.count = this.#level?.orb ?? 0;
+    this.#rise(bearer, { word: "Rage" });
+    this.#sound.effect(suffering("malison"));
+    await this.#pause(56);
+  }
+
+  /** Fills a unit's EX gauge. A full one makes its next blows count for more. */
+  #fill(unit: Unit, by: number) {
+    if (!this.#level?.ex || unit.team !== "party" || unit.boost > 1 || unit.hp <= 0) return;
+    unit.ex = Math.min(exFull, unit.ex + by);
+    if (unit.ex < exFull) return;
+    const burst = !!this.#level.burst && !unit.filled++;
+    unit.boost = burst ? exBoost.burst : exBoost.ex;
+    this.#rise(unit, { word: burst ? "Burst ready" : "EX ready" }, 46);
+  }
+
+  /** One that strikes back does, at whoever took it past a half or a fifth of its HP. */
+  async #strikesBack(unit: Unit, at: Unit) {
+    if (unit.trait !== "wrathful" || unit.hp <= 0) return;
+    const passed = wrathsPassed(unit.hp, unit.maxHp);
+    if (passed <= unit.wraths) return;
+    unit.wraths = passed;
+    this.#rise(unit, { word: "Wrath" });
+    await this.#pause(50);
+    // Its hardest blow that reaches. Where none does, its turns come sooner.
+    const blows = skillsets[unit.skills].filter(({ power }) => power).sort((a, b) => b.power! - a.power!);
+    const reaches = (ability: Ability) => aimable(this.#map, unit, ability).find((tile) => covers(at, tile));
+    const ability = at.hp > 0 && at.team !== unit.team ? blows.find(reaches) : undefined;
+    if (ability) return this.#use(unit, ability, reaches(ability)!, true);
+    unit.statuses = { ...unit.statuses, haste: 3 };
+    unit.since.haste = this.#updates;
+    this.#rise(unit, { word: statusNames.haste });
+    await this.#pause(40);
   }
 
   /** What poison does as a turn begins. Answers true where the unit falls to it. */
@@ -411,6 +603,8 @@ export class Field extends Script {
             ? "Choose what to do, or wait here"
             : "Undo the move, or wait here";
         const command = await this.#ask();
+        // A battle that was ended from outside is over.
+        if (!this.#stands("enemy") || unit.hp <= 0) return { moved, acted };
         if (command.kind === "book") {
           this.#sound.tap("yes");
           this.#book = true;
@@ -430,7 +624,8 @@ export class Field extends Script {
           if (!(await this.#takeAim(unit, command.ability))) continue;
           this.#book = false;
           acted = settled = true;
-          if (!this.#stands("enemy")) return { moved, acted };
+          // It may have been struck back at.
+          if (!this.#stands("enemy") || unit.hp <= 0) return { moved, acted };
           if (moved) {
             this.#commands = true;
             await this.#chooseFacing(unit, true);
@@ -518,8 +713,8 @@ export class Field extends Script {
     }
   }
 
-  /** Uses an ability on a tile: shows it, and takes what it does as each blow lands. */
-  async #use(unit: Unit, ability: Ability, tile: Tile) {
+  /** Uses an ability on a tile: shows it, and takes what it does as each blow lands. `free` costs no MP. */
+  async #use(unit: Unit, ability: Ability, tile: Tile, free = false) {
     const show = shows[ability.id];
     const targets = struck(unit, ability, tile, this.#units);
     // Each target's blows, and what each of them takes.
@@ -558,7 +753,7 @@ export class Field extends Script {
     const lead = show.lead ?? (show.shots ? 34 : 26);
     this.#sound.act(ability.id, unit, lead);
     await this.#pause(lead);
-    unit.mp -= ability.mp;
+    if (!free) unit.mp -= ability.mp;
     await this.#player.play(
       show,
       unit.view,
@@ -568,7 +763,11 @@ export class Field extends Script {
         const { target, last, taken } = blows[place];
         const loss = taken.get(hit) ?? 0;
         if (loss) {
-          this.#hurt(target, loss, true, !!ability.element && ability.element === target.weak);
+          const weak = !!ability.element && ability.element === target.weak;
+          // An orb asks for a blow that is not from the front, or one on a weakness.
+          if (this.#orb?.bearer === target && unit.team === "party" && (weak || sideStruck(unit, target) !== "front"))
+            this.#orb.met = true;
+          this.#hurt(target, loss, true, weak);
           this.#sound.blow(ability.id, unit, hit, show.hits.length);
           if (hit === last) this.#strike(target, true);
           else {
@@ -612,6 +811,12 @@ export class Field extends Script {
     }
     // It ends turned the way the board's directions go.
     unit.view.face(unit.facing);
+    if (unit.boost > 1 || this.#level?.ex) {
+      const { spent } = exAfter(unit.ex, unit.boost > 1, !!ability.power && targets.length > 0);
+      if (spent) Object.assign(unit, { ex: 0, boost: 1 });
+      else this.#fill(unit, exGains.acts);
+    }
+    for (const { target } of blows) await this.#strikesBack(target, unit);
   }
 
   /** A unit takes what may fell it: it reels, or falls. */
@@ -628,6 +833,12 @@ export class Field extends Script {
   #hurt(unit: Unit, loss: number, blow: boolean, weak = false) {
     unit.hp = Math.max(0, unit.hp - loss);
     unit.gauge.until = this.#updates + 100;
+    if (!unit.hp) unit.downAt = this.#turns;
+    else if (unit.trait === "volatile" && !unit.fuse) {
+      unit.fuse = fuseTurns;
+      this.#rise(unit, { word: "Fuse lit" }, 34);
+    }
+    this.#fill(unit, exGains.hurt);
     this.#rise(unit, { [unit.team === "party" ? "taken" : "dealt"]: `${loss}`, weak }, 0, blow);
   }
 
@@ -977,6 +1188,20 @@ export class Field extends Script {
       const cost = unit === this.#active ? (this.#aim?.ability.mp ?? 0) : 0;
       const borne = Object.entries(statuses).map(([status, turns]) => `${statusNames[status as Status]} ${turns}`);
       const after = Math.max(0, hp - loss);
+      // What sets it apart, as long as there is room for it.
+      const marks = [
+        this.#orb?.bearer === unit && `Orb ${this.#orb.count}`,
+        unit.fuse > 0 && `Fuse ${unit.fuse}`,
+        ...(borne.length
+          ? borne
+          : [
+              weak !== "none" && `Weak to ${weak}`,
+              unit.resists !== "none" && `Resists ${unit.resists}`,
+              { none: "", volatile: !unit.fuse && "Volatile", flying: "Flies", wrathful: "Strikes back", orb: "", returning: "Returns" }[unit.trait],
+            ]),
+      ].filter(Boolean);
+      const gauge = unit.boost > 1 ? (unit.boost > exBoost.ex ? "Burst" : "ready") : `${unit.ex}%`;
+      const ex = this.#level?.ex && unit.team === "party" ? `  EX ${gauge}` : "";
       return {
         ...faced(unit),
         party: unit.team === "party",
@@ -988,8 +1213,8 @@ export class Field extends Script {
         sheet: lifeSheet(unit),
         mp: cost ? `${mp} > ${mp - cost}` : `${mp}/${maxMp}`,
         mpShare: maxMp ? (mp - cost) / maxMp : 0,
-        stats: `Move ${move}  Jump ${jump}  Speed ${speed}`,
-        status: borne.length ? borne.join("  ") : weak === "none" ? "" : `Weak to ${weak}`,
+        stats: `Move ${move}  Jump ${jump}  Speed ${speed}${ex}`,
+        status: marks.join("  "),
         pulse: 0.65 + 0.35 * Math.cos(this.#updates * 0.12),
       };
     };
@@ -1134,6 +1359,10 @@ export class Field extends Script {
       screen.bind(`hero${hero}-at`, () => ending.part(hero).at);
       screen.bind(`hero${hero}-tint`, () => (ending.standing[hero] ? "#ffffff" : "#4c5266"));
     }
+    // What its button leads to: the battle after one that is won, the same again after one that is lost.
+    screen.bind("again-name", () =>
+      ending.result !== "Victory" ? "Try again" : levelAfter(this.#level?.id ?? "") ? "Next battle" : "Play again",
+    );
     screen.bind("again-alpha", () => ending.part(3).alpha);
     screen.bind("again-at", () => ending.part(3).at);
     screen.on("look", (item) => {
@@ -1141,6 +1370,12 @@ export class Field extends Script {
       if (unit.hp > 0 && this.#choosing && !this.#aim) this.#give({ kind: "look", unit });
     });
     screen.on("again", () => this.#give({ kind: "yes" }));
+    // Temporary, for trying the battles: leaves this one for the next, as if it were won.
+    screen.on("skip", () => {
+      const next = levelAfter(this.#level?.id ?? "") ?? levels[0];
+      reach(this.game.storage, next.id);
+      this.game.loadScene(next.id);
+    });
     screen.on("turn-left", () => this.#camera.turn(-1));
     screen.on("turn-right", () => this.#camera.turn(1));
     screen.on("camera-up", () => this.#camera.raise(1));

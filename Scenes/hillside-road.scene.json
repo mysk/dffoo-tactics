@@ -1,0 +1,4550 @@
+{
+  "id": "hillside-road",
+  "name": "Hillside Road",
+  "loading": {
+    "plate": "battle"
+  },
+  "scripts": [
+    {
+      "module": "Scripts/field.ts",
+      "enabled": true
+    }
+  ],
+  "entities": [
+    {
+      "id": "camera",
+      "name": "Camera",
+      "parent": null,
+      "transform": {
+        "position": [
+          2200,
+          1900,
+          2200
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "camera",
+          "fov": 20,
+          "near": 50,
+          "far": 60000,
+          "target": [
+            0,
+            60,
+            0
+          ],
+          "aspect": 1.7777777777777777,
+          "background": "#8fc3ea"
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Prairie",
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "stage",
+          "model": "S000Model.bin.dz",
+          "textures": "S000Model.g1t.dz",
+          "placement": {
+            "file": "StageData.bin",
+            "row": 0
+          },
+          "lighting": {
+            "file": "stg_env.bin",
+            "row": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramza",
+      "name": "Ramza",
+      "parent": null,
+      "transform": {
+        "position": [
+          60,
+          102,
+          480
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0114/CM_0114.g1m.dz",
+          "textures": "Characters/0114/CT_0114.g1t.dz",
+          "motions": "Characters/0114/MOT_0114.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "equipment": [
+            {
+              "model": "Weapons/0252/WM_0252.g1m.dz",
+              "textures": "Weapons/0252/WT_0252.g1t.dz",
+              "bone": 15,
+              "hiddenWith": 15
+            }
+          ],
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "party",
+          "x": 6,
+          "z": 10,
+          "facing": "n",
+          "size": 1,
+          "move": 4,
+          "jump": 3,
+          "speed": 8,
+          "hp": 126,
+          "mp": 60,
+          "power": 27,
+          "weak": "none",
+          "skills": "ramza",
+          "gait": "run",
+          "portrait": "Textures/stl_chara_event_00000114.g1t.dz",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "agrias",
+      "name": "Agrias",
+      "parent": null,
+      "transform": {
+        "position": [
+          300,
+          102,
+          600
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0400/CM_0400.g1m.dz",
+          "textures": "Characters/0400/CT_0400.g1t.dz",
+          "motions": "Characters/0400/MOT_0400.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "equipment": [
+            {
+              "model": "Weapons/0573/WM_0573.g1m.dz",
+              "textures": "Weapons/0573/WT_0573.g1t.dz",
+              "bone": 15,
+              "hiddenWith": 15
+            }
+          ],
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "party",
+          "x": 8,
+          "z": 10,
+          "facing": "n",
+          "size": 1,
+          "move": 4,
+          "jump": 3,
+          "speed": 7,
+          "hp": 137,
+          "mp": 60,
+          "power": 25,
+          "weak": "none",
+          "skills": "agrias",
+          "gait": "run",
+          "portrait": "Textures/stl_chara_event_00000400.g1t.dz",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "shantotto",
+      "name": "Shantotto",
+      "parent": null,
+      "transform": {
+        "position": [
+          -180,
+          102,
+          600
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0081/CM_0081.g1m.dz",
+          "textures": "Characters/0081/CT_0081.g1t.dz",
+          "motions": "Characters/0081/MOT_0081.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "equipment": [
+            {
+              "model": "Weapons/0110/WM_0110.g1m.dz",
+              "textures": "Weapons/0110/WT_0110.g1t.dz",
+              "bone": 15,
+              "hiddenWith": 15
+            }
+          ],
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "party",
+          "x": 7,
+          "z": 11,
+          "facing": "n",
+          "size": 1,
+          "move": 3,
+          "jump": 3,
+          "speed": 6,
+          "hp": 84,
+          "mp": 60,
+          "power": 21,
+          "weak": "none",
+          "skills": "shantotto",
+          "gait": "patter",
+          "portrait": "Textures/stl_chara_event_00000081.g1t.dz",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "scout-1",
+      "name": "Scout A",
+      "parent": null,
+      "transform": {
+        "position": [
+          -420,
+          159,
+          120
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0003/CM_0003.g1m.dz",
+          "textures": "Characters/0003/CT_0003.g1t.dz",
+          "motions": "Characters/0003/MOT_0003.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "enemy",
+          "x": 3,
+          "z": 4,
+          "facing": "s",
+          "size": 1,
+          "move": 5,
+          "jump": 4,
+          "speed": 9,
+          "hp": 97,
+          "mp": 16,
+          "power": 19,
+          "weak": "wind",
+          "skills": "goblin",
+          "gait": "goblin",
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "scout-2",
+      "name": "Scout B",
+      "parent": null,
+      "transform": {
+        "position": [
+          -420,
+          159,
+          120
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0003/CM_0003.g1m.dz",
+          "textures": "Characters/0003/CT_0003.g1t.dz",
+          "motions": "Characters/0003/MOT_0003.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "enemy",
+          "x": 10,
+          "z": 4,
+          "facing": "s",
+          "size": 1,
+          "move": 5,
+          "jump": 4,
+          "speed": 9,
+          "hp": 97,
+          "mp": 16,
+          "power": 19,
+          "weak": "wind",
+          "skills": "goblin",
+          "gait": "goblin",
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "scout-3",
+      "name": "Scout C",
+      "parent": null,
+      "transform": {
+        "position": [
+          -420,
+          159,
+          120
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0003/CM_0003.g1m.dz",
+          "textures": "Characters/0003/CT_0003.g1t.dz",
+          "motions": "Characters/0003/MOT_0003.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "enemy",
+          "x": 7,
+          "z": 2,
+          "facing": "s",
+          "size": 1,
+          "move": 5,
+          "jump": 4,
+          "speed": 9,
+          "hp": 97,
+          "mp": 16,
+          "power": 19,
+          "weak": "wind",
+          "skills": "goblin",
+          "gait": "goblin",
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "goblin-1",
+      "name": "Goblin A",
+      "parent": null,
+      "transform": {
+        "position": [
+          -420,
+          159,
+          120
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0003/CM_0003.g1m.dz",
+          "textures": "Characters/0003/CT_0003.g1t.dz",
+          "motions": "Characters/0003/MOT_0003.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "enemy",
+          "x": 5,
+          "z": 3,
+          "facing": "s",
+          "size": 1,
+          "move": 3,
+          "jump": 4,
+          "speed": 7,
+          "hp": 121,
+          "mp": 16,
+          "power": 19,
+          "weak": "wind",
+          "skills": "goblin",
+          "gait": "goblin",
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    },
+    {
+      "id": "goblin-2",
+      "name": "Goblin B",
+      "parent": null,
+      "transform": {
+        "position": [
+          -420,
+          159,
+          120
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "type": "character",
+          "model": "Characters/0003/CM_0003.g1m.dz",
+          "textures": "Characters/0003/CT_0003.g1t.dz",
+          "motions": "Characters/0003/MOT_0003.bin.dz",
+          "motionRecord": 0,
+          "visible": true,
+          "shadow": {
+            "texture": "Other/Archives/ActShadow.bin.dz",
+            "member": 4,
+            "bone": 2
+          }
+        },
+        {
+          "type": "unit",
+          "team": "enemy",
+          "x": 8,
+          "z": 3,
+          "facing": "s",
+          "size": 1,
+          "move": 3,
+          "jump": 4,
+          "speed": 7,
+          "hp": 121,
+          "mp": 16,
+          "power": 19,
+          "weak": "wind",
+          "skills": "goblin",
+          "gait": "goblin",
+          "portrait": "Interface/Enemies/goblin.g1t",
+          "resists": "none",
+          "trait": "none"
+        }
+      ]
+    }
+  ],
+  "interface": {
+    "stage": [
+      1280,
+      720
+    ],
+    "fit": "display",
+    "defaults": {
+      "font": {
+        "atlas": "font_en.g1t.dz",
+        "pen": 1
+      }
+    },
+    "elements": [
+      {
+        "kind": "panel",
+        "name": "field",
+        "size": [
+          0,
+          0
+        ],
+        "stretch": [
+          1,
+          1
+        ],
+        "drag": "field-drag",
+        "tap": "field-tap"
+      },
+      {
+        "kind": "list",
+        "name": "gauges",
+        "size": [
+          0,
+          0
+        ],
+        "items": "gauges",
+        "direction": "none",
+        "template": {
+          "kind": "panel",
+          "name": "gauge",
+          "size": [
+            92,
+            16
+          ],
+          "pivot": [
+            0.5,
+            1
+          ],
+          "move": "item.at",
+          "shown": "item.shown",
+          "children": [
+            {
+              "kind": "image",
+              "name": "track",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                92,
+                16
+              ],
+              "crop": [
+                0,
+                0,
+                40,
+                16
+              ],
+              "source": "Interface/Atlases/battle.g1t#43",
+              "touch": false,
+              "slice": [
+                12,
+                0,
+                12,
+                0
+              ]
+            },
+            {
+              "kind": "image",
+              "name": "left",
+              "at": [
+                8,
+                4
+              ],
+              "size": [
+                76,
+                8
+              ],
+              "crop": [
+                0,
+                0,
+                24,
+                8
+              ],
+              "source": "Interface/Atlases/battle.g1t",
+              "page": "item.sheet",
+              "pages": [
+                44,
+                52
+              ],
+              "touch": false,
+              "slice": [
+                4,
+                0,
+                4,
+                0
+              ],
+              "across": "item.share"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "list",
+        "name": "icons",
+        "size": [
+          0,
+          0
+        ],
+        "items": "icons",
+        "direction": "none",
+        "template": {
+          "kind": "panel",
+          "name": "icon",
+          "size": [
+            28,
+            28
+          ],
+          "pivot": [
+            0.5,
+            1
+          ],
+          "move": "item.at",
+          "alpha": "item.alpha",
+          "grow": "item.grow",
+          "children": [
+            {
+              "kind": "image",
+              "name": "picture",
+              "source": "Interface/Atlases/battle.g1t",
+              "page": "item.page",
+              "pages": [
+                140,
+                139,
+                141,
+                111,
+                467,
+                128,
+                109,
+                469,
+                114
+              ],
+              "touch": false,
+              "size": [
+                28,
+                28
+              ]
+            },
+            {
+              "kind": "text",
+              "name": "turns",
+              "size": [
+                24,
+                20
+              ],
+              "align": "c",
+              "fontSize": 15,
+              "glyph": [
+                15,
+                15
+              ],
+              "colour": "#fff8e6",
+              "line": true,
+              "bind": "item.turns",
+              "at": [
+                13,
+                -1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "list",
+        "name": "reticles",
+        "size": [
+          0,
+          0
+        ],
+        "items": "targets",
+        "direction": "none",
+        "template": {
+          "kind": "image",
+          "name": "ring",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "source": "Interface/Atlases/battle.g1t#58",
+          "touch": false,
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "move": "item.body",
+          "grow": "item.grow",
+          "turn": "item.turn"
+        }
+      },
+      {
+        "kind": "list",
+        "name": "targets",
+        "size": [
+          0,
+          0
+        ],
+        "items": "targets",
+        "direction": "none",
+        "template": {
+          "kind": "panel",
+          "name": "target",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            200,
+            74
+          ],
+          "pivot": [
+            0.5,
+            1
+          ],
+          "move": "item.plate",
+          "shown": "item.more",
+          "children": [
+            {
+              "kind": "image",
+              "name": "base",
+              "at": [
+                0,
+                6
+              ],
+              "size": [
+                228,
+                52
+              ],
+              "crop": [
+                0,
+                0,
+                228,
+                52
+              ],
+              "source": "Interface/Atlases/battle.g1t#168",
+              "touch": false
+            },
+            {
+              "kind": "image",
+              "name": "face0",
+              "source": "Textures/stl_chara_btl_ctb_00000114.g1t.dz",
+              "touch": false,
+              "at": [
+                8,
+                11
+              ],
+              "size": [
+                60,
+                40
+              ],
+              "crop": [
+                0,
+                0,
+                60,
+                40
+              ],
+              "shown": "item.face0"
+            },
+            {
+              "kind": "image",
+              "name": "face1",
+              "source": "Textures/stl_chara_btl_ctb_00000400.g1t.dz",
+              "touch": false,
+              "at": [
+                8,
+                11
+              ],
+              "size": [
+                60,
+                40
+              ],
+              "crop": [
+                0,
+                0,
+                60,
+                40
+              ],
+              "shown": "item.face1"
+            },
+            {
+              "kind": "image",
+              "name": "face2",
+              "source": "Textures/stl_chara_btl_ctb_00000081.g1t.dz",
+              "touch": false,
+              "at": [
+                8,
+                11
+              ],
+              "size": [
+                60,
+                40
+              ],
+              "crop": [
+                0,
+                0,
+                60,
+                40
+              ],
+              "shown": "item.face2"
+            },
+            {
+              "kind": "image",
+              "name": "face3",
+              "source": "Interface/Enemies/goblin-track.g1t",
+              "touch": false,
+              "at": [
+                8,
+                11
+              ],
+              "size": [
+                60,
+                40
+              ],
+              "crop": [
+                0,
+                0,
+                60,
+                40
+              ],
+              "shown": "item.face3"
+            },
+            {
+              "kind": "image",
+              "name": "face4",
+              "source": "Interface/Enemies/skeleton-track.g1t",
+              "touch": false,
+              "at": [
+                8,
+                11
+              ],
+              "size": [
+                60,
+                40
+              ],
+              "crop": [
+                0,
+                0,
+                60,
+                40
+              ],
+              "shown": "item.face4"
+            },
+            {
+              "kind": "image",
+              "name": "face5",
+              "source": "Interface/Enemies/iron-giant-track.g1t",
+              "touch": false,
+              "at": [
+                8,
+                11
+              ],
+              "size": [
+                60,
+                40
+              ],
+              "crop": [
+                0,
+                0,
+                60,
+                40
+              ],
+              "shown": "item.face5"
+            },
+            {
+              "kind": "text",
+              "name": "letter",
+              "size": [
+                16,
+                18
+              ],
+              "align": "c",
+              "fontSize": 17,
+              "glyph": [
+                17,
+                17
+              ],
+              "colour": "#ffffff",
+              "line": true,
+              "bind": "item.letter",
+              "at": [
+                44,
+                -5
+              ]
+            },
+            {
+              "kind": "figures",
+              "name": "loss",
+              "source": "Interface/Atlases/battle.g1t#63",
+              "glyphs": "0123456789/-",
+              "cell": [
+                36,
+                36
+              ],
+              "glyph": [
+                36,
+                36
+              ],
+              "at": [
+                62,
+                6
+              ],
+              "size": [
+                120,
+                36
+              ],
+              "advance": 23,
+              "align": "c",
+              "bind": "item.loss",
+              "stagger": [
+                1,
+                -5
+              ]
+            },
+            {
+              "kind": "image",
+              "name": "weak",
+              "at": [
+                146,
+                -18
+              ],
+              "size": [
+                76,
+                25
+              ],
+              "crop": [
+                55,
+                7,
+                95,
+                31
+              ],
+              "source": "Interface/Atlases/battle.g1t#74",
+              "touch": false,
+              "shown": "item.weak"
+            },
+            {
+              "kind": "image",
+              "name": "lost",
+              "at": [
+                66,
+                43
+              ],
+              "size": [
+                124,
+                8
+              ],
+              "crop": [
+                0,
+                0,
+                24,
+                8
+              ],
+              "source": "Interface/Atlases/battle.g1t#52",
+              "touch": false,
+              "slice": [
+                8,
+                0,
+                8,
+                0
+              ],
+              "across": "item.share",
+              "alpha": "item.pulse"
+            },
+            {
+              "kind": "image",
+              "name": "left",
+              "at": [
+                66,
+                43
+              ],
+              "size": [
+                124,
+                8
+              ],
+              "crop": [
+                0,
+                0,
+                24,
+                8
+              ],
+              "source": "Interface/Atlases/battle.g1t#44",
+              "touch": false,
+              "slice": [
+                8,
+                0,
+                8,
+                0
+              ],
+              "across": "item.left"
+            },
+            {
+              "kind": "text",
+              "name": "leaves",
+              "size": [
+                124,
+                18
+              ],
+              "align": "c",
+              "fontSize": 17,
+              "glyph": [
+                17,
+                17
+              ],
+              "colour": "#ffffff",
+              "line": true,
+              "bind": "item.leaves",
+              "at": [
+                66,
+                41
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "list",
+        "name": "numbers",
+        "size": [
+          0,
+          0
+        ],
+        "items": "numbers",
+        "direction": "none",
+        "template": {
+          "kind": "panel",
+          "name": "number",
+          "size": [
+            300,
+            44
+          ],
+          "pivot": [
+            0.5,
+            1
+          ],
+          "move": "item.at",
+          "alpha": "item.alpha",
+          "grow": "item.grow",
+          "children": [
+            {
+              "kind": "figures",
+              "name": "dealt",
+              "source": "Interface/Atlases/battle.g1t#59",
+              "glyphs": "0123456789/-",
+              "cell": [
+                36,
+                36
+              ],
+              "glyph": [
+                44,
+                44
+              ],
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                300,
+                44
+              ],
+              "advance": 28,
+              "align": "c",
+              "bind": "item.dealt",
+              "stagger": [
+                1,
+                -5
+              ]
+            },
+            {
+              "kind": "figures",
+              "name": "taken",
+              "source": "Interface/Atlases/battle.g1t#60",
+              "glyphs": "0123456789/-",
+              "cell": [
+                36,
+                36
+              ],
+              "glyph": [
+                44,
+                44
+              ],
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                300,
+                44
+              ],
+              "advance": 28,
+              "align": "c",
+              "bind": "item.taken",
+              "stagger": [
+                1,
+                -5
+              ]
+            },
+            {
+              "kind": "figures",
+              "name": "heal",
+              "source": "Interface/Atlases/battle.g1t#63",
+              "glyphs": "0123456789/-",
+              "cell": [
+                36,
+                36
+              ],
+              "glyph": [
+                44,
+                44
+              ],
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                300,
+                44
+              ],
+              "advance": 28,
+              "align": "c",
+              "bind": "item.heal",
+              "stagger": [
+                1,
+                -5
+              ],
+              "tint": "#7dff9a"
+            },
+            {
+              "kind": "image",
+              "name": "weak",
+              "at": [
+                102,
+                -30
+              ],
+              "size": [
+                95,
+                31
+              ],
+              "crop": [
+                55,
+                7,
+                95,
+                31
+              ],
+              "source": "Interface/Atlases/battle.g1t#74",
+              "touch": false,
+              "shown": "item.weak"
+            },
+            {
+              "kind": "text",
+              "name": "word",
+              "size": [
+                300,
+                40
+              ],
+              "align": "c",
+              "fontSize": 24,
+              "glyph": [
+                24,
+                24
+              ],
+              "colour": {
+                "top": "#ffffff",
+                "bottom": "#ffd77a"
+              },
+              "line": true,
+              "bind": "item.word",
+              "at": [
+                0,
+                -24
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "panel",
+        "name": "strip",
+        "at": [
+          6,
+          6
+        ],
+        "size": [
+          408,
+          88
+        ],
+        "shown": "field-shown",
+        "children": [
+          {
+            "kind": "image",
+            "name": "tab",
+            "at": [
+              19,
+              0
+            ],
+            "size": [
+              188,
+              32
+            ],
+            "crop": [
+              0,
+              0,
+              188,
+              32
+            ],
+            "source": "Interface/Atlases/battle.g1t#34",
+            "touch": false
+          },
+          {
+            "kind": "image",
+            "name": "rail",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              408,
+              88
+            ],
+            "crop": [
+              0,
+              0,
+              80,
+              88
+            ],
+            "source": "Interface/Atlases/battle.g1t#41",
+            "touch": false,
+            "slice": [
+              40,
+              0,
+              32,
+              0
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "turn",
+            "size": [
+              50,
+              24
+            ],
+            "align": "r",
+            "fontSize": 22,
+            "glyph": [
+              22,
+              22
+            ],
+            "colour": "#ffffff",
+            "line": true,
+            "bind": "turn",
+            "at": [
+              100,
+              -20
+            ]
+          },
+          {
+            "kind": "list",
+            "name": "order",
+            "at": [
+              15,
+              31
+            ],
+            "size": [
+              0,
+              0
+            ],
+            "items": "order",
+            "direction": "none",
+            "template": {
+              "kind": "button",
+              "name": "icon",
+              "size": [
+                60,
+                40
+              ],
+              "move": "item.at",
+              "alpha": "item.alpha",
+              "event": "look",
+              "children": [
+                {
+                  "kind": "image",
+                  "name": "face0",
+                  "source": "Textures/stl_chara_btl_ctb_00000114.g1t.dz",
+                  "touch": false,
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "shown": "item.face0"
+                },
+                {
+                  "kind": "image",
+                  "name": "face1",
+                  "source": "Textures/stl_chara_btl_ctb_00000400.g1t.dz",
+                  "touch": false,
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "shown": "item.face1"
+                },
+                {
+                  "kind": "image",
+                  "name": "face2",
+                  "source": "Textures/stl_chara_btl_ctb_00000081.g1t.dz",
+                  "touch": false,
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "shown": "item.face2"
+                },
+                {
+                  "kind": "image",
+                  "name": "face3",
+                  "source": "Interface/Enemies/goblin-track.g1t",
+                  "touch": false,
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "shown": "item.face3"
+                },
+                {
+                  "kind": "image",
+                  "name": "face4",
+                  "source": "Interface/Enemies/skeleton-track.g1t",
+                  "touch": false,
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "shown": "item.face4"
+                },
+                {
+                  "kind": "image",
+                  "name": "face5",
+                  "source": "Interface/Enemies/iron-giant-track.g1t",
+                  "touch": false,
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "shown": "item.face5"
+                },
+                {
+                  "kind": "text",
+                  "name": "letter",
+                  "size": [
+                    16,
+                    18
+                  ],
+                  "align": "c",
+                  "fontSize": 17,
+                  "glyph": [
+                    17,
+                    17
+                  ],
+                  "colour": "#ffffff",
+                  "line": true,
+                  "bind": "item.letter",
+                  "at": [
+                    36,
+                    -16
+                  ]
+                },
+                {
+                  "kind": "image",
+                  "name": "now",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "size": [
+                    60,
+                    40
+                  ],
+                  "crop": [
+                    0,
+                    0,
+                    60,
+                    40
+                  ],
+                  "source": "Interface/Atlases/battle.g1t#37",
+                  "touch": false,
+                  "shown": "item.now"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "plate",
+        "anchor": [
+          0.5,
+          0
+        ],
+        "at": [
+          0,
+          34
+        ],
+        "size": [
+          900,
+          54
+        ],
+        "children": [
+          {
+            "kind": "image",
+            "name": "dark",
+            "source": "Interface/Atlases/battle.g1t#150",
+            "touch": false,
+            "crop": [
+              0,
+              0,
+              88,
+              48
+            ],
+            "slice": [
+              40,
+              0,
+              40,
+              0
+            ],
+            "at": [
+              450,
+              0
+            ],
+            "pivot": [
+              0.5,
+              0
+            ],
+            "size": [
+              378,
+              54
+            ],
+            "extent": "plate-dark-size",
+            "shown": "plate-dark"
+          },
+          {
+            "kind": "panel",
+            "name": "slab",
+            "size": [
+              900,
+              54
+            ],
+            "shown": "plate-slab",
+            "children": [
+              {
+                "kind": "image",
+                "name": "start",
+                "source": "Interface/Atlases/battle.g1t#159",
+                "touch": false,
+                "crop": [
+                  0,
+                  0,
+                  12,
+                  48
+                ],
+                "at": [
+                  450,
+                  0
+                ],
+                "pivot": [
+                  1,
+                  0
+                ],
+                "size": [
+                  13.5,
+                  54
+                ],
+                "move": "plate-slabs-at"
+              },
+              {
+                "kind": "list",
+                "name": "slabs",
+                "at": [
+                  450,
+                  0
+                ],
+                "size": [
+                  900,
+                  54
+                ],
+                "items": "plate-slabs",
+                "direction": "horizontal",
+                "move": "plate-slabs-at",
+                "template": {
+                  "kind": "image",
+                  "name": "piece",
+                  "source": "Interface/Atlases/battle.g1t#159",
+                  "touch": false,
+                  "crop": [
+                    12,
+                    0,
+                    64,
+                    48
+                  ],
+                  "size": [
+                    72,
+                    54
+                  ]
+                }
+              },
+              {
+                "kind": "image",
+                "name": "end",
+                "source": "Interface/Atlases/battle.g1t#159",
+                "touch": false,
+                "crop": [
+                  76,
+                  0,
+                  12,
+                  48
+                ],
+                "at": [
+                  450,
+                  0
+                ],
+                "pivot": [
+                  0,
+                  0
+                ],
+                "size": [
+                  13.5,
+                  54
+                ],
+                "move": "plate-slab-end"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "light",
+            "size": [
+              900,
+              54
+            ],
+            "align": "c",
+            "fontSize": 30,
+            "glyph": [
+              30,
+              30
+            ],
+            "colour": "#ffffff",
+            "line": true,
+            "bind": "plate-name",
+            "shown": "plate-dark",
+            "at": [
+              0,
+              -31
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "ink",
+            "size": [
+              900,
+              54
+            ],
+            "align": "c",
+            "fontSize": 30,
+            "glyph": [
+              30,
+              30
+            ],
+            "colour": "#1c1208",
+            "line": true,
+            "bind": "plate-name",
+            "outline": false,
+            "shown": "plate-slab",
+            "at": [
+              0,
+              -31
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "hint",
+        "at": [
+          0,
+          12
+        ],
+        "size": [
+          520,
+          44
+        ],
+        "anchor": [
+          0.5,
+          0
+        ],
+        "shown": "hint-shown",
+        "children": [
+          {
+            "kind": "image",
+            "name": "back",
+            "source": "Textures/common_btn_yesno_72nd.g1t#21",
+            "touch": false,
+            "crop": [
+              0,
+              0,
+              212,
+              28
+            ],
+            "size": [
+              520,
+              44
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "words",
+            "size": [
+              400,
+              24
+            ],
+            "align": "c",
+            "fontSize": 18,
+            "glyph": [
+              18,
+              18
+            ],
+            "colour": "#fff8e6",
+            "line": true,
+            "bind": "hint",
+            "at": [
+              60,
+              -8
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "camera",
+        "at": [
+          -16,
+          12
+        ],
+        "size": [
+          262,
+          82
+        ],
+        "anchor": [
+          1,
+          0
+        ],
+        "shown": "field-shown",
+        "children": [
+          {
+            "kind": "button",
+            "name": "left",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              58,
+              58
+            ],
+            "event": "turn-left",
+            "scale": 0.92,
+            "children": [
+              {
+                "kind": "image",
+                "name": "face",
+                "at": [
+                  29,
+                  29
+                ],
+                "size": [
+                  58,
+                  58
+                ],
+                "crop": [
+                  1,
+                  0,
+                  95,
+                  96
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_back.g1t#0",
+                "pivot": [
+                  0.5,
+                  0.5
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "button",
+            "name": "right",
+            "at": [
+              62,
+              0
+            ],
+            "size": [
+              58,
+              58
+            ],
+            "event": "turn-right",
+            "scale": 0.92,
+            "children": [
+              {
+                "kind": "image",
+                "name": "face",
+                "at": [
+                  29,
+                  29
+                ],
+                "size": [
+                  58,
+                  58
+                ],
+                "crop": [
+                  1,
+                  0,
+                  95,
+                  96
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_back.g1t#0",
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "grow": "mirrored"
+              }
+            ]
+          },
+          {
+            "kind": "button",
+            "name": "up",
+            "at": [
+              142,
+              0
+            ],
+            "size": [
+              58,
+              58
+            ],
+            "event": "camera-up",
+            "scale": 0.92,
+            "children": [
+              {
+                "kind": "image",
+                "name": "face",
+                "at": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  58
+                ],
+                "crop": [
+                  4,
+                  4,
+                  112,
+                  113
+                ],
+                "touch": false,
+                "source": "Textures/common_menu_btn_s.g1t#5",
+                "alpha": "can-rise"
+              },
+              {
+                "kind": "image",
+                "name": "arrow",
+                "at": [
+                  29,
+                  29
+                ],
+                "size": [
+                  30,
+                  30
+                ],
+                "crop": [
+                  2,
+                  2,
+                  28,
+                  28
+                ],
+                "source": "Interface/Atlases/battle.g1t#175",
+                "touch": false,
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "turn": "upward",
+                "alpha": "can-rise"
+              }
+            ]
+          },
+          {
+            "kind": "button",
+            "name": "down",
+            "at": [
+              204,
+              0
+            ],
+            "size": [
+              58,
+              58
+            ],
+            "event": "camera-down",
+            "scale": 0.92,
+            "children": [
+              {
+                "kind": "image",
+                "name": "face",
+                "at": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  58
+                ],
+                "crop": [
+                  4,
+                  4,
+                  112,
+                  113
+                ],
+                "touch": false,
+                "source": "Textures/common_menu_btn_s.g1t#5",
+                "alpha": "can-sink"
+              },
+              {
+                "kind": "image",
+                "name": "arrow",
+                "at": [
+                  29,
+                  29
+                ],
+                "size": [
+                  30,
+                  30
+                ],
+                "crop": [
+                  2,
+                  2,
+                  28,
+                  28
+                ],
+                "source": "Interface/Atlases/battle.g1t#175",
+                "touch": false,
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "turn": "downward",
+                "alpha": "can-sink"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "rotate",
+            "size": [
+              120,
+              20
+            ],
+            "align": "c",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#ffffff",
+            "line": true,
+            "text": "Rotate",
+            "at": [
+              0,
+              45
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "height",
+            "size": [
+              120,
+              20
+            ],
+            "align": "c",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#ffffff",
+            "line": true,
+            "text": "Height",
+            "at": [
+              142,
+              45
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "skip",
+        "at": [
+          -16,
+          100
+        ],
+        "size": [
+          120,
+          34
+        ],
+        "anchor": [
+          1,
+          0
+        ],
+        "shown": "field-shown",
+        "children": [
+          {
+            "kind": "button",
+            "name": "skip-battle",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              120,
+              34
+            ],
+            "event": "skip",
+            "scale": 0.92,
+            "children": [
+              {
+                "kind": "text",
+                "name": "name",
+                "at": [
+                  0,
+                  -11
+                ],
+                "size": [
+                  120,
+                  20
+                ],
+                "align": "c",
+                "fontSize": 16,
+                "glyph": [
+                  16,
+                  16
+                ],
+                "colour": "#ffffff",
+                "line": true,
+                "text": "Skip battle",
+                "touch": false
+              }
+            ]
+          }
+        ],
+        "fill": "#7a3b12e8",
+        "radius": 8
+      },
+      {
+        "kind": "panel",
+        "name": "actor",
+        "anchor": [
+          0,
+          1
+        ],
+        "at": [
+          12,
+          -10
+        ],
+        "size": [
+          392,
+          144
+        ],
+        "scope": "actor",
+        "children": [
+          {
+            "kind": "panel",
+            "name": "party",
+            "at": [
+              5,
+              5
+            ],
+            "size": [
+              382,
+              134
+            ],
+            "fill": "#12203ee8",
+            "radius": 8,
+            "shown": "item.party"
+          },
+          {
+            "kind": "panel",
+            "name": "enemy",
+            "at": [
+              5,
+              5
+            ],
+            "size": [
+              382,
+              134
+            ],
+            "fill": "#381a20e8",
+            "radius": 8,
+            "shown": "item.enemy"
+          },
+          {
+            "kind": "image",
+            "name": "frame",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              392,
+              144
+            ],
+            "crop": [
+              0,
+              0,
+              104,
+              106
+            ],
+            "source": "Interface/Atlases/battle.g1t#215",
+            "touch": false,
+            "slice": [
+              32,
+              32,
+              34,
+              34
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face0",
+            "source": "Textures/stl_chara_event_00000114.g1t.dz",
+            "touch": false,
+            "shown": "item.face0",
+            "at": [
+              88,
+              36
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              212,
+              206
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ],
+            "grow": "mirrored"
+          },
+          {
+            "kind": "image",
+            "name": "face1",
+            "source": "Textures/stl_chara_event_00000400.g1t.dz",
+            "touch": false,
+            "shown": "item.face1",
+            "at": [
+              88,
+              36
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              212,
+              206
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ],
+            "grow": "mirrored"
+          },
+          {
+            "kind": "image",
+            "name": "face2",
+            "source": "Textures/stl_chara_event_00000081.g1t.dz",
+            "touch": false,
+            "shown": "item.face2",
+            "at": [
+              88,
+              36
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              212,
+              206
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ],
+            "grow": "mirrored"
+          },
+          {
+            "kind": "image",
+            "name": "face3",
+            "source": "Interface/Enemies/goblin.g1t",
+            "touch": false,
+            "shown": "item.face3",
+            "at": [
+              99,
+              45
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              194,
+              188
+            ],
+            "crop": [
+              0,
+              0,
+              400,
+              388
+            ],
+            "grow": "mirrored"
+          },
+          {
+            "kind": "image",
+            "name": "face4",
+            "source": "Interface/Enemies/skeleton.g1t",
+            "touch": false,
+            "shown": "item.face4",
+            "at": [
+              99,
+              45
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              194,
+              188
+            ],
+            "crop": [
+              0,
+              0,
+              400,
+              388
+            ],
+            "grow": "mirrored"
+          },
+          {
+            "kind": "image",
+            "name": "face5",
+            "source": "Interface/Enemies/iron-giant.g1t",
+            "touch": false,
+            "shown": "item.face5",
+            "at": [
+              99,
+              45
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              194,
+              188
+            ],
+            "crop": [
+              0,
+              0,
+              400,
+              388
+            ],
+            "grow": "mirrored"
+          },
+          {
+            "kind": "text",
+            "name": "name",
+            "size": [
+              174,
+              28
+            ],
+            "align": "l",
+            "fontSize": 25,
+            "glyph": [
+              25,
+              25
+            ],
+            "colour": {
+              "top": "#ffffff",
+              "bottom": "#b4bccb"
+            },
+            "line": true,
+            "bind": "item.name",
+            "at": [
+              198,
+              -16
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "hp-word",
+            "size": [
+              30,
+              20
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#8df0a0",
+            "line": true,
+            "text": "HP",
+            "at": [
+              198,
+              22
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "hp",
+            "size": [
+              138,
+              22
+            ],
+            "align": "r",
+            "fontSize": 19,
+            "glyph": [
+              19,
+              19
+            ],
+            "colour": "#fff8e6",
+            "line": true,
+            "bind": "item.hp",
+            "at": [
+              224,
+              17
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "track",
+            "at": [
+              192,
+              55
+            ],
+            "size": [
+              176,
+              16
+            ],
+            "crop": [
+              0,
+              0,
+              40,
+              16
+            ],
+            "source": "Interface/Atlases/battle.g1t#43",
+            "touch": false,
+            "slice": [
+              12,
+              0,
+              12,
+              0
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "lost",
+            "at": [
+              200,
+              59
+            ],
+            "size": [
+              160,
+              8
+            ],
+            "crop": [
+              0,
+              0,
+              24,
+              8
+            ],
+            "source": "Interface/Atlases/battle.g1t#52",
+            "touch": false,
+            "slice": [
+              4,
+              0,
+              4,
+              0
+            ],
+            "across": "item.share",
+            "alpha": "item.pulse"
+          },
+          {
+            "kind": "image",
+            "name": "left",
+            "at": [
+              200,
+              59
+            ],
+            "size": [
+              160,
+              8
+            ],
+            "crop": [
+              0,
+              0,
+              24,
+              8
+            ],
+            "source": "Interface/Atlases/battle.g1t",
+            "page": "item.sheet",
+            "pages": [
+              44,
+              52
+            ],
+            "touch": false,
+            "slice": [
+              4,
+              0,
+              4,
+              0
+            ],
+            "across": "item.left"
+          },
+          {
+            "kind": "text",
+            "name": "mp-word",
+            "size": [
+              30,
+              20
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#8fdcff",
+            "line": true,
+            "text": "MP",
+            "at": [
+              198,
+              56
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "mp",
+            "size": [
+              138,
+              22
+            ],
+            "align": "r",
+            "fontSize": 19,
+            "glyph": [
+              19,
+              19
+            ],
+            "colour": "#fff8e6",
+            "line": true,
+            "bind": "item.mp",
+            "at": [
+              224,
+              51
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "stats",
+            "size": [
+              166,
+              18
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#ffe9a0",
+            "line": true,
+            "bind": "item.stats",
+            "at": [
+              198,
+              77
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "status",
+            "size": [
+              160,
+              18
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#ffb98a",
+            "line": true,
+            "bind": "item.status",
+            "at": [
+              198,
+              97
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "other",
+        "anchor": [
+          1,
+          1
+        ],
+        "at": [
+          -12,
+          -10
+        ],
+        "size": [
+          392,
+          144
+        ],
+        "scope": "other",
+        "move": "other-at",
+        "children": [
+          {
+            "kind": "panel",
+            "name": "party",
+            "at": [
+              5,
+              5
+            ],
+            "size": [
+              382,
+              134
+            ],
+            "fill": "#12203ee8",
+            "radius": 8,
+            "shown": "item.party"
+          },
+          {
+            "kind": "panel",
+            "name": "enemy",
+            "at": [
+              5,
+              5
+            ],
+            "size": [
+              382,
+              134
+            ],
+            "fill": "#381a20e8",
+            "radius": 8,
+            "shown": "item.enemy"
+          },
+          {
+            "kind": "image",
+            "name": "frame",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              392,
+              144
+            ],
+            "crop": [
+              0,
+              0,
+              104,
+              106
+            ],
+            "source": "Interface/Atlases/battle.g1t#215",
+            "touch": false,
+            "slice": [
+              32,
+              32,
+              34,
+              34
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face0",
+            "source": "Textures/stl_chara_event_00000114.g1t.dz",
+            "touch": false,
+            "shown": "item.face0",
+            "at": [
+              304,
+              36
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              212,
+              206
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face1",
+            "source": "Textures/stl_chara_event_00000400.g1t.dz",
+            "touch": false,
+            "shown": "item.face1",
+            "at": [
+              304,
+              36
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              212,
+              206
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face2",
+            "source": "Textures/stl_chara_event_00000081.g1t.dz",
+            "touch": false,
+            "shown": "item.face2",
+            "at": [
+              304,
+              36
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              212,
+              206
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face3",
+            "source": "Interface/Enemies/goblin.g1t",
+            "touch": false,
+            "shown": "item.face3",
+            "at": [
+              293,
+              45
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              194,
+              188
+            ],
+            "crop": [
+              0,
+              0,
+              400,
+              388
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face4",
+            "source": "Interface/Enemies/skeleton.g1t",
+            "touch": false,
+            "shown": "item.face4",
+            "at": [
+              293,
+              45
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              194,
+              188
+            ],
+            "crop": [
+              0,
+              0,
+              400,
+              388
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "face5",
+            "source": "Interface/Enemies/iron-giant.g1t",
+            "touch": false,
+            "shown": "item.face5",
+            "at": [
+              293,
+              45
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              194,
+              188
+            ],
+            "crop": [
+              0,
+              0,
+              400,
+              388
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "name",
+            "size": [
+              174,
+              28
+            ],
+            "align": "l",
+            "fontSize": 25,
+            "glyph": [
+              25,
+              25
+            ],
+            "colour": {
+              "top": "#ffffff",
+              "bottom": "#b4bccb"
+            },
+            "line": true,
+            "bind": "item.name",
+            "at": [
+              20,
+              -16
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "hp-word",
+            "size": [
+              30,
+              20
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#8df0a0",
+            "line": true,
+            "text": "HP",
+            "at": [
+              20,
+              22
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "hp",
+            "size": [
+              138,
+              22
+            ],
+            "align": "r",
+            "fontSize": 19,
+            "glyph": [
+              19,
+              19
+            ],
+            "colour": "#fff8e6",
+            "line": true,
+            "bind": "item.hp",
+            "at": [
+              46,
+              17
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "track",
+            "at": [
+              14,
+              55
+            ],
+            "size": [
+              176,
+              16
+            ],
+            "crop": [
+              0,
+              0,
+              40,
+              16
+            ],
+            "source": "Interface/Atlases/battle.g1t#43",
+            "touch": false,
+            "slice": [
+              12,
+              0,
+              12,
+              0
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "lost",
+            "at": [
+              22,
+              59
+            ],
+            "size": [
+              160,
+              8
+            ],
+            "crop": [
+              0,
+              0,
+              24,
+              8
+            ],
+            "source": "Interface/Atlases/battle.g1t#52",
+            "touch": false,
+            "slice": [
+              4,
+              0,
+              4,
+              0
+            ],
+            "across": "item.share",
+            "alpha": "item.pulse"
+          },
+          {
+            "kind": "image",
+            "name": "left",
+            "at": [
+              22,
+              59
+            ],
+            "size": [
+              160,
+              8
+            ],
+            "crop": [
+              0,
+              0,
+              24,
+              8
+            ],
+            "source": "Interface/Atlases/battle.g1t",
+            "page": "item.sheet",
+            "pages": [
+              44,
+              52
+            ],
+            "touch": false,
+            "slice": [
+              4,
+              0,
+              4,
+              0
+            ],
+            "across": "item.left"
+          },
+          {
+            "kind": "text",
+            "name": "mp-word",
+            "size": [
+              30,
+              20
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#8fdcff",
+            "line": true,
+            "text": "MP",
+            "at": [
+              20,
+              56
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "mp",
+            "size": [
+              138,
+              22
+            ],
+            "align": "r",
+            "fontSize": 19,
+            "glyph": [
+              19,
+              19
+            ],
+            "colour": "#fff8e6",
+            "line": true,
+            "bind": "item.mp",
+            "at": [
+              46,
+              51
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "stats",
+            "size": [
+              166,
+              18
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#ffe9a0",
+            "line": true,
+            "bind": "item.stats",
+            "at": [
+              20,
+              77
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "status",
+            "size": [
+              160,
+              18
+            ],
+            "align": "l",
+            "fontSize": 16,
+            "glyph": [
+              16,
+              16
+            ],
+            "colour": "#ffb98a",
+            "line": true,
+            "bind": "item.status",
+            "at": [
+              20,
+              97
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "outcome",
+        "anchor": [
+          0.5,
+          1
+        ],
+        "at": [
+          0,
+          -10
+        ],
+        "size": [
+          472,
+          144
+        ],
+        "scope": "outcome",
+        "children": [
+          {
+            "kind": "image",
+            "name": "from",
+            "at": [
+              43,
+              76
+            ],
+            "size": [
+              74,
+              50
+            ],
+            "crop": [
+              7,
+              5,
+              46,
+              31
+            ],
+            "source": "Interface/Atlases/battle.g1t#285",
+            "touch": false,
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "turn": "rightward",
+            "alpha": "item.beat0"
+          },
+          {
+            "kind": "image",
+            "name": "to",
+            "at": [
+              429,
+              76
+            ],
+            "size": [
+              74,
+              50
+            ],
+            "crop": [
+              7,
+              5,
+              46,
+              31
+            ],
+            "source": "Interface/Atlases/battle.g1t#285",
+            "touch": false,
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "turn": "rightward",
+            "alpha": "item.beat1",
+            "shown": "item.aimed"
+          },
+          {
+            "kind": "panel",
+            "name": "back",
+            "at": [
+              91,
+              5
+            ],
+            "size": [
+              290,
+              134
+            ],
+            "fill": "#12203ee8",
+            "radius": 8
+          },
+          {
+            "kind": "image",
+            "name": "frame",
+            "at": [
+              86,
+              0
+            ],
+            "size": [
+              300,
+              144
+            ],
+            "crop": [
+              0,
+              0,
+              104,
+              106
+            ],
+            "source": "Interface/Atlases/battle.g1t#215",
+            "touch": false,
+            "slice": [
+              32,
+              32,
+              34,
+              34
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "name",
+            "size": [
+              260,
+              26
+            ],
+            "align": "c",
+            "fontSize": 22,
+            "glyph": [
+              22,
+              22
+            ],
+            "colour": {
+              "top": "#ffffff",
+              "bottom": "#b4bccb"
+            },
+            "line": true,
+            "bind": "item.name",
+            "at": [
+              106,
+              -11
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "button",
+            "at": [
+              98,
+              40
+            ],
+            "size": [
+              123.19999999999999,
+              84
+            ],
+            "crop": [
+              0,
+              0,
+              176,
+              120
+            ],
+            "source": "Interface/Atlases/battle.g1t",
+            "page": "item.button",
+            "pages": [
+              86,
+              87,
+              88
+            ],
+            "touch": false
+          },
+          {
+            "kind": "image",
+            "name": "picture",
+            "at": [
+              110.6,
+              48.4
+            ],
+            "size": [
+              95.19999999999999,
+              64.39999999999999
+            ],
+            "crop": [
+              0,
+              0,
+              148,
+              100
+            ],
+            "source": "Interface/Atlases/battle.g1t",
+            "page": "item.picture",
+            "pages": [
+              90,
+              95,
+              96,
+              97,
+              98
+            ],
+            "touch": false
+          },
+          {
+            "kind": "figures",
+            "name": "loss",
+            "source": "Interface/Atlases/battle.g1t#63",
+            "glyphs": "0123456789/-",
+            "cell": [
+              36,
+              36
+            ],
+            "glyph": [
+              62,
+              62
+            ],
+            "at": [
+              216,
+              36
+            ],
+            "size": [
+              156,
+              62
+            ],
+            "advance": 40,
+            "align": "c",
+            "bind": "item.loss",
+            "stagger": [
+              1,
+              -7
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "word",
+            "size": [
+              156,
+              22
+            ],
+            "align": "c",
+            "fontSize": 17,
+            "glyph": [
+              17,
+              17
+            ],
+            "colour": "#dfe6f4",
+            "line": true,
+            "bind": "item.word",
+            "at": [
+              216,
+              77
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "boost",
+            "size": [
+              146,
+              28
+            ],
+            "align": "c",
+            "fontSize": 22,
+            "glyph": [
+              22,
+              22
+            ],
+            "colour": {
+              "top": "#ffffff",
+              "bottom": "#8ff0d8"
+            },
+            "line": true,
+            "bind": "item.boost",
+            "at": [
+              222,
+              40
+            ]
+          },
+          {
+            "kind": "text",
+            "name": "note",
+            "size": [
+              260,
+              20
+            ],
+            "align": "c",
+            "fontSize": 15,
+            "glyph": [
+              15,
+              15
+            ],
+            "colour": "#ffe9a0",
+            "line": true,
+            "bind": "item.note",
+            "at": [
+              106,
+              102
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "weak",
+            "at": [
+              292,
+              32
+            ],
+            "size": [
+              84,
+              27
+            ],
+            "crop": [
+              55,
+              7,
+              95,
+              31
+            ],
+            "source": "Interface/Atlases/battle.g1t#74",
+            "touch": false,
+            "shown": "item.weak"
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "command",
+        "at": [
+          -32,
+          -16
+        ],
+        "size": [
+          224,
+          32
+        ],
+        "anchor": [
+          1,
+          1
+        ],
+        "move": "command-at",
+        "shown": "command-shown",
+        "children": [
+          {
+            "kind": "image",
+            "name": "start",
+            "at": [
+              0,
+              0
+            ],
+            "size": [
+              44,
+              32
+            ],
+            "crop": [
+              0,
+              0,
+              44,
+              32
+            ],
+            "source": "Interface/Atlases/battle.g1t#206",
+            "touch": false,
+            "tint": "#6a68c8"
+          },
+          {
+            "kind": "image",
+            "name": "middle",
+            "at": [
+              44,
+              0
+            ],
+            "size": [
+              137,
+              32
+            ],
+            "crop": [
+              0,
+              0,
+              8,
+              32
+            ],
+            "source": "Interface/Atlases/battle.g1t#207",
+            "touch": false,
+            "tint": "#6a68c8"
+          },
+          {
+            "kind": "image",
+            "name": "end",
+            "at": [
+              181,
+              0
+            ],
+            "size": [
+              43,
+              32
+            ],
+            "crop": [
+              0,
+              0,
+              43,
+              32
+            ],
+            "source": "Interface/Atlases/battle.g1t#208",
+            "touch": false,
+            "tint": "#6a68c8"
+          },
+          {
+            "kind": "text",
+            "name": "words",
+            "size": [
+              184,
+              24
+            ],
+            "align": "c",
+            "fontSize": 19,
+            "glyph": [
+              19,
+              19
+            ],
+            "colour": "#ffffff",
+            "line": true,
+            "bind": "command-name",
+            "at": [
+              20,
+              -15
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "menu",
+        "at": [
+          -12,
+          -12
+        ],
+        "size": [
+          264,
+          256
+        ],
+        "anchor": [
+          1,
+          1
+        ],
+        "extent": "menu-size",
+        "move": "menu-at",
+        "shown": "menu-shown",
+        "children": [
+          {
+            "kind": "list",
+            "name": "rows",
+            "size": [
+              264,
+              320
+            ],
+            "items": "menu",
+            "direction": "vertical",
+            "template": {
+              "kind": "panel",
+              "name": "row",
+              "size": [
+                264,
+                64
+              ],
+              "children": [
+                {
+                  "kind": "image",
+                  "name": "can-middle",
+                  "at": [
+                    45,
+                    2
+                  ],
+                  "size": [
+                    174,
+                    59
+                  ],
+                  "crop": [
+                    0,
+                    1,
+                    8,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.middle",
+                  "pages": [
+                    13,
+                    16,
+                    19
+                  ],
+                  "shown": "item.can"
+                },
+                {
+                  "kind": "image",
+                  "name": "can-start",
+                  "at": [
+                    0,
+                    2
+                  ],
+                  "size": [
+                    46,
+                    59
+                  ],
+                  "crop": [
+                    1,
+                    1,
+                    57,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.start",
+                  "pages": [
+                    14,
+                    17,
+                    20
+                  ],
+                  "shown": "item.can"
+                },
+                {
+                  "kind": "image",
+                  "name": "can-end",
+                  "at": [
+                    217,
+                    2
+                  ],
+                  "size": [
+                    47,
+                    59
+                  ],
+                  "crop": [
+                    0,
+                    1,
+                    59,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.end",
+                  "pages": [
+                    12,
+                    15,
+                    18
+                  ],
+                  "shown": "item.can"
+                },
+                {
+                  "kind": "image",
+                  "name": "cannot-middle",
+                  "at": [
+                    45,
+                    2
+                  ],
+                  "size": [
+                    174,
+                    59
+                  ],
+                  "crop": [
+                    0,
+                    1,
+                    8,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.middle",
+                  "pages": [
+                    13,
+                    16,
+                    19
+                  ],
+                  "shown": "item.cannot",
+                  "tint": "#6b6b6b"
+                },
+                {
+                  "kind": "image",
+                  "name": "cannot-start",
+                  "at": [
+                    0,
+                    2
+                  ],
+                  "size": [
+                    46,
+                    59
+                  ],
+                  "crop": [
+                    1,
+                    1,
+                    57,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.start",
+                  "pages": [
+                    14,
+                    17,
+                    20
+                  ],
+                  "shown": "item.cannot",
+                  "tint": "#6b6b6b"
+                },
+                {
+                  "kind": "image",
+                  "name": "cannot-end",
+                  "at": [
+                    217,
+                    2
+                  ],
+                  "size": [
+                    47,
+                    59
+                  ],
+                  "crop": [
+                    0,
+                    1,
+                    59,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.end",
+                  "pages": [
+                    12,
+                    15,
+                    18
+                  ],
+                  "shown": "item.cannot",
+                  "tint": "#6b6b6b"
+                },
+                {
+                  "kind": "image",
+                  "name": "shine-middle",
+                  "at": [
+                    46,
+                    2
+                  ],
+                  "size": [
+                    171,
+                    59
+                  ],
+                  "crop": [
+                    0,
+                    1,
+                    8,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.middle",
+                  "pages": [
+                    13,
+                    16,
+                    19
+                  ],
+                  "shown": "item.lit",
+                  "blend": "add",
+                  "alpha": "shine"
+                },
+                {
+                  "kind": "image",
+                  "name": "shine-start",
+                  "at": [
+                    0,
+                    2
+                  ],
+                  "size": [
+                    46,
+                    59
+                  ],
+                  "crop": [
+                    1,
+                    1,
+                    57,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.start",
+                  "pages": [
+                    14,
+                    17,
+                    20
+                  ],
+                  "shown": "item.lit",
+                  "blend": "add",
+                  "alpha": "shine"
+                },
+                {
+                  "kind": "image",
+                  "name": "shine-end",
+                  "at": [
+                    217,
+                    2
+                  ],
+                  "size": [
+                    47,
+                    59
+                  ],
+                  "crop": [
+                    0,
+                    1,
+                    59,
+                    74
+                  ],
+                  "touch": false,
+                  "source": "Textures/common_btn_yesno_72nd.g1t",
+                  "page": "item.end",
+                  "pages": [
+                    12,
+                    15,
+                    18
+                  ],
+                  "shown": "item.lit",
+                  "blend": "add",
+                  "alpha": "shine"
+                },
+                {
+                  "kind": "text",
+                  "name": "name-can",
+                  "size": [
+                    184,
+                    30
+                  ],
+                  "align": "c",
+                  "fontSize": 26,
+                  "glyph": [
+                    26,
+                    26
+                  ],
+                  "colour": "#ffffff",
+                  "line": true,
+                  "shown": "item.can",
+                  "bind": "item.name",
+                  "at": [
+                    40,
+                    -10
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "name": "name-cannot",
+                  "size": [
+                    184,
+                    30
+                  ],
+                  "align": "c",
+                  "fontSize": 26,
+                  "glyph": [
+                    26,
+                    26
+                  ],
+                  "colour": "#8a90a0",
+                  "line": true,
+                  "shown": "item.cannot",
+                  "bind": "item.name",
+                  "at": [
+                    40,
+                    -10
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "menu-touch",
+        "anchor": [
+          1,
+          1
+        ],
+        "at": [
+          -12,
+          -12
+        ],
+        "size": [
+          264,
+          256
+        ],
+        "extent": "menu-size",
+        "move": "menu-at",
+        "tap": "menu-tap",
+        "drag": "menu-drag",
+        "shown": "menu-shown"
+      },
+      {
+        "kind": "panel",
+        "name": "book-back",
+        "anchor": [
+          1,
+          1
+        ],
+        "fill": "#0d1a30e8",
+        "radius": 10,
+        "border": {
+          "colour": "#d8c58acc",
+          "width": 2
+        },
+        "at": [
+          -10,
+          -86
+        ],
+        "size": [
+          372,
+          292
+        ],
+        "extent": "book-back",
+        "shown": "book-shown"
+      },
+      {
+        "kind": "panel",
+        "name": "book",
+        "anchor": [
+          1,
+          1
+        ],
+        "at": [
+          -16,
+          -88
+        ],
+        "size": [
+          360,
+          280
+        ],
+        "extent": "book-size",
+        "shown": "book-shown",
+        "clips": true,
+        "children": [
+          {
+            "kind": "list",
+            "name": "rows",
+            "size": [
+              360,
+              280
+            ],
+            "items": "book",
+            "direction": "vertical",
+            "move": "book-at",
+            "template": {
+              "kind": "panel",
+              "name": "row",
+              "size": [
+                360,
+                48
+              ],
+              "children": [
+                {
+                  "kind": "panel",
+                  "name": "plate",
+                  "size": [
+                    360,
+                    44
+                  ],
+                  "fill": "#17305ce8",
+                  "radius": 6,
+                  "shown": "item.unlit"
+                },
+                {
+                  "kind": "panel",
+                  "name": "lit",
+                  "size": [
+                    360,
+                    44
+                  ],
+                  "fill": "#3a64a8f0",
+                  "radius": 6,
+                  "shown": "item.lit"
+                },
+                {
+                  "kind": "text",
+                  "name": "name-can",
+                  "size": [
+                    262,
+                    26
+                  ],
+                  "align": "l",
+                  "fontSize": 19,
+                  "glyph": [
+                    19,
+                    19
+                  ],
+                  "colour": "#ffffff",
+                  "line": true,
+                  "shown": "item.can",
+                  "bind": "item.name",
+                  "at": [
+                    12,
+                    -17
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "name": "name-cannot",
+                  "size": [
+                    262,
+                    26
+                  ],
+                  "align": "l",
+                  "fontSize": 19,
+                  "glyph": [
+                    19,
+                    19
+                  ],
+                  "colour": "#8a90a0",
+                  "line": true,
+                  "shown": "item.cannot",
+                  "bind": "item.name",
+                  "at": [
+                    12,
+                    -17
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "name": "cost-can",
+                  "size": [
+                    72,
+                    26
+                  ],
+                  "align": "r",
+                  "fontSize": 18,
+                  "glyph": [
+                    18,
+                    18
+                  ],
+                  "colour": "#ffffff",
+                  "line": true,
+                  "shown": "item.can",
+                  "bind": "item.cost",
+                  "at": [
+                    276,
+                    -16
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "name": "cost-cannot",
+                  "size": [
+                    72,
+                    26
+                  ],
+                  "align": "r",
+                  "fontSize": 18,
+                  "glyph": [
+                    18,
+                    18
+                  ],
+                  "colour": "#8a90a0",
+                  "line": true,
+                  "shown": "item.cannot",
+                  "bind": "item.cost",
+                  "at": [
+                    276,
+                    -16
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "name": "note-can",
+                  "size": [
+                    336,
+                    18
+                  ],
+                  "align": "l",
+                  "fontSize": 14,
+                  "glyph": [
+                    14,
+                    14
+                  ],
+                  "colour": "#ffffff",
+                  "line": true,
+                  "shown": "item.can",
+                  "bind": "item.note",
+                  "at": [
+                    12,
+                    11
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "name": "note-cannot",
+                  "size": [
+                    336,
+                    18
+                  ],
+                  "align": "l",
+                  "fontSize": 14,
+                  "glyph": [
+                    14,
+                    14
+                  ],
+                  "colour": "#8a90a0",
+                  "line": true,
+                  "shown": "item.cannot",
+                  "bind": "item.note",
+                  "at": [
+                    12,
+                    11
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "book-touch",
+        "anchor": [
+          1,
+          1
+        ],
+        "at": [
+          -16,
+          -88
+        ],
+        "size": [
+          360,
+          280
+        ],
+        "extent": "book-size",
+        "tap": "book-tap",
+        "drag": "book-drag",
+        "shown": "book-shown"
+      },
+      {
+        "kind": "panel",
+        "name": "book-rail",
+        "anchor": [
+          1,
+          1
+        ],
+        "at": [
+          -4,
+          -88
+        ],
+        "size": [
+          4,
+          280
+        ],
+        "extent": "book-rail",
+        "fill": "#10182cc0",
+        "radius": 2,
+        "shown": "book-long",
+        "children": [
+          {
+            "kind": "panel",
+            "name": "thumb",
+            "size": [
+              4,
+              60
+            ],
+            "extent": "book-thumb",
+            "move": "book-thumb-at",
+            "fill": "#9fb8e8",
+            "radius": 2
+          }
+        ]
+      },
+      {
+        "kind": "panel",
+        "name": "shade",
+        "size": [
+          0,
+          0
+        ],
+        "stretch": [
+          1,
+          1
+        ],
+        "fill": "#050a16b8",
+        "alpha": "shade",
+        "shown": "ended",
+        "touch": false
+      },
+      {
+        "kind": "movie",
+        "name": "victory",
+        "open": false,
+        "size": [
+          1136,
+          640
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "grow": "movie-size",
+        "movie": "03_70_tgt.swf",
+        "atlas": "03_70.g1t",
+        "in": "IN_LOOP_OUT"
+      },
+      {
+        "kind": "movie",
+        "name": "defeat",
+        "open": false,
+        "size": [
+          1136,
+          640
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "grow": "movie-size",
+        "movie": "03_72_tgt.swf",
+        "atlas": "03_72.g1t",
+        "in": "IN_LOOP_OUT"
+      },
+      {
+        "kind": "panel",
+        "name": "result",
+        "at": [
+          0,
+          0
+        ],
+        "size": [
+          680,
+          408
+        ],
+        "anchor": [
+          0.5,
+          0.48
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "shown": "result-shown",
+        "alpha": "result-alpha",
+        "move": "result-at",
+        "children": [
+          {
+            "kind": "panel",
+            "name": "back",
+            "at": [
+              5,
+              53
+            ],
+            "size": [
+              670,
+              350
+            ],
+            "fill": "#12203ef0",
+            "radius": 8
+          },
+          {
+            "kind": "image",
+            "name": "frame",
+            "at": [
+              0,
+              48
+            ],
+            "size": [
+              680,
+              360
+            ],
+            "crop": [
+              0,
+              0,
+              104,
+              106
+            ],
+            "source": "Interface/Atlases/battle.g1t#215",
+            "touch": false,
+            "slice": [
+              32,
+              32,
+              34,
+              34
+            ]
+          },
+          {
+            "kind": "image",
+            "name": "hero0",
+            "source": "Textures/stl_chara_event_00000114.g1t.dz",
+            "touch": false,
+            "at": [
+              140,
+              186
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              204,
+              198
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ],
+            "alpha": "hero0-alpha",
+            "move": "hero0-at",
+            "tintBind": "hero0-tint"
+          },
+          {
+            "kind": "image",
+            "name": "hero1",
+            "source": "Textures/stl_chara_event_00000400.g1t.dz",
+            "touch": false,
+            "at": [
+              340,
+              186
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              204,
+              198
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ],
+            "alpha": "hero1-alpha",
+            "move": "hero1-at",
+            "tintBind": "hero1-tint"
+          },
+          {
+            "kind": "image",
+            "name": "hero2",
+            "source": "Textures/stl_chara_event_00000081.g1t.dz",
+            "touch": false,
+            "at": [
+              540,
+              186
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              204,
+              198
+            ],
+            "crop": [
+              34,
+              0,
+              188,
+              182
+            ],
+            "alpha": "hero2-alpha",
+            "move": "hero2-at",
+            "tintBind": "hero2-tint"
+          },
+          {
+            "kind": "image",
+            "name": "won",
+            "source": "Textures/03_70.g1t#8",
+            "touch": false,
+            "crop": [
+              73,
+              84,
+              572,
+              90
+            ],
+            "at": [
+              340,
+              46
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              534,
+              84
+            ],
+            "shown": "won"
+          },
+          {
+            "kind": "image",
+            "name": "glow",
+            "source": "Textures/03_70.g1t#8",
+            "touch": false,
+            "crop": [
+              73,
+              84,
+              572,
+              90
+            ],
+            "at": [
+              340,
+              46
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              534,
+              84
+            ],
+            "shown": "won",
+            "blend": "add",
+            "alpha": "result-glow"
+          },
+          {
+            "kind": "image",
+            "name": "lost",
+            "source": "Textures/03_72.g1t#1",
+            "touch": false,
+            "crop": [
+              157,
+              25,
+              709,
+              90
+            ],
+            "at": [
+              340,
+              46
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              600,
+              76
+            ],
+            "shown": "lost"
+          },
+          {
+            "kind": "text",
+            "name": "turns",
+            "size": [
+              600,
+              26
+            ],
+            "align": "c",
+            "fontSize": 21,
+            "glyph": [
+              21,
+              21
+            ],
+            "colour": "#ffe9a0",
+            "line": true,
+            "bind": "result-turns",
+            "alpha": "again-alpha",
+            "at": [
+              40,
+              267
+            ]
+          },
+          {
+            "kind": "button",
+            "name": "again",
+            "at": [
+              208,
+              320
+            ],
+            "size": [
+              264,
+              64
+            ],
+            "event": "again",
+            "scale": 0.95,
+            "alpha": "again-alpha",
+            "move": "again-at",
+            "children": [
+              {
+                "kind": "image",
+                "name": "plate-middle",
+                "at": [
+                  45,
+                  2
+                ],
+                "size": [
+                  174,
+                  59
+                ],
+                "crop": [
+                  0,
+                  1,
+                  8,
+                  74
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_yesno_72nd.g1t#16"
+              },
+              {
+                "kind": "image",
+                "name": "plate-start",
+                "at": [
+                  0,
+                  2
+                ],
+                "size": [
+                  46,
+                  59
+                ],
+                "crop": [
+                  1,
+                  1,
+                  57,
+                  74
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_yesno_72nd.g1t#17"
+              },
+              {
+                "kind": "image",
+                "name": "plate-end",
+                "at": [
+                  217,
+                  2
+                ],
+                "size": [
+                  47,
+                  59
+                ],
+                "crop": [
+                  0,
+                  1,
+                  59,
+                  74
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_yesno_72nd.g1t#15"
+              },
+              {
+                "kind": "image",
+                "name": "shine-middle",
+                "at": [
+                  46,
+                  2
+                ],
+                "size": [
+                  171,
+                  59
+                ],
+                "crop": [
+                  0,
+                  1,
+                  8,
+                  74
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_yesno_72nd.g1t#16",
+                "blend": "add",
+                "alpha": "shine"
+              },
+              {
+                "kind": "image",
+                "name": "shine-start",
+                "at": [
+                  0,
+                  2
+                ],
+                "size": [
+                  46,
+                  59
+                ],
+                "crop": [
+                  1,
+                  1,
+                  57,
+                  74
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_yesno_72nd.g1t#17",
+                "blend": "add",
+                "alpha": "shine"
+              },
+              {
+                "kind": "image",
+                "name": "shine-end",
+                "at": [
+                  217,
+                  2
+                ],
+                "size": [
+                  47,
+                  59
+                ],
+                "crop": [
+                  0,
+                  1,
+                  59,
+                  74
+                ],
+                "touch": false,
+                "source": "Textures/common_btn_yesno_72nd.g1t#15",
+                "blend": "add",
+                "alpha": "shine"
+              },
+              {
+                "kind": "text",
+                "name": "words",
+                "size": [
+                  204,
+                  30
+                ],
+                "align": "c",
+                "fontSize": 26,
+                "glyph": [
+                  26,
+                  26
+                ],
+                "colour": "#ffffff",
+                "line": true,
+                "bind": "again-name",
+                "at": [
+                  30,
+                  -10
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

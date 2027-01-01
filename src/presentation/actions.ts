@@ -551,6 +551,10 @@ export const shows: Record<string, ActionShow> = {
 };
 
 /** The original's own mark under the feet of whoever's turn it is. */
+// Those that later battles add are shown as ones the same body already has.
+shows.miasma = shows["blood-sword"];
+shows.blast = { ...shows["goblin-attack"], stays: true };
+
 export const turnRing = 41;
 /** What the fallen go up in, a small one and a large one, and how long after their fall. */
 export const smokes = { 1: 42, 2: 205 } as const;

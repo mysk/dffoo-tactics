@@ -61,6 +61,8 @@ export type Ability = {
   numbs?: boolean;
   /** The share of the damage it deals that comes back to its user as HP. */
   drains?: number;
+  /** It is not aimed: it strikes everyone this near its user, of either side. */
+  around?: number;
 };
 
 const shantotto: Ability[] = [
@@ -294,14 +296,40 @@ const giant: Ability[] = [
     power: 1.8,
   },
 ];
+/** A skeleton that also poisons those who stand together. */
+const wraith: Ability[] = [
+  ...skeleton,
+  {
+    id: "miasma",
+    name: "Miasma",
+    note: "Dark. Poisons foes within 1 tile for 3 turns",
+    mp: 12,
+    range: 3,
+    reach: 6,
+    spread: { tiles: 1, share: 1 },
+    power: 0.9,
+    element: "dark",
+    leaves: { status: "poison", turns: 3 },
+  },
+];
+/** What a sapper does as its fuse runs out. It is in no one's list: nobody chooses it. */
+export const blast: Ability = {
+  id: "blast",
+  name: "Self-Destruct",
+  note: "Strikes everyone beside it, and fells it",
+  mp: 0,
+  around: 1,
+  power: 2.4,
+};
 /** What each one can do, its plain attack first. */
 export const skillsets: Record<
-  "none" | "shantotto" | "ramza" | "agrias" | "goblin" | "skeleton" | "giant",
+  "none" | "shantotto" | "ramza" | "agrias" | "goblin" | "skeleton" | "wraith" | "giant",
   readonly Ability[]
 > = {
   none: [],
   goblin,
   skeleton,
+  wraith,
   giant,
   shantotto,
   ramza,
@@ -309,8 +337,14 @@ export const skillsets: Record<
 };
 export type Skillset = keyof typeof skillsets;
 export const abilities: Record<string, Ability> = Object.fromEntries(
-  Object.values(skillsets).flatMap((list) => list.map((ability) => [ability.id, ability])),
+  [...Object.values(skillsets).flat(), blast].map((ability) => [ability.id, ability]),
 );
+
+/** What a unit takes half of: plain blows, which have no element, or those that have one. */
+export const resistances = ["none", "blows", "elements"] as const;
+export type Resistance = (typeof resistances)[number];
+export const resisted = ({ element }: Ability, resists: Resistance = "none") =>
+  resists === (element ? "elements" : "blows");
 
 export type Fighter = Place & {
   team: string;
@@ -321,6 +355,9 @@ export type Fighter = Place & {
   power: number;
   weak: Element | "none";
   statuses: Statuses;
+  resists?: Resistance;
+  /** How many times over its next blows count, where its EX gauge is full. */
+  boost?: number;
 };
 /** What a unit has gained each time its turn comes round. */
 export const mpGain = 4;
@@ -342,6 +379,8 @@ export function aimable(map: FieldMap, user: Place, { range, reach = Infinity }:
 export function struck<T extends Fighter>(user: T, ability: Ability, aim: Place, units: readonly T[]): T[] {
   if (ability.own) return [user];
   const living = units.filter(({ hp }) => hp > 0);
+  const { around } = ability;
+  if (around !== undefined) return living.filter((unit) => unit !== user && distance(unit, user) <= around);
   if (ability.range === undefined) return living.filter(({ team }) => team === user.team);
   const foes = living.filter(({ team }) => team !== user.team);
   const target = foes.find((foe) => covers(foe, aim));
@@ -366,7 +405,8 @@ export function damage(map: FieldMap, user: Fighter, ability: Ability, target: F
   const weakness = ability.element && ability.element === target.weak ? (user.statuses.sharp ? 2 : 1.5) : 1;
   const share = first ? 1 : (ability.spread?.share ?? 1);
   const strength = user.power * ability.power * sum(deals, user.statuses) * sum(takes, target.statuses);
-  return Math.max(1, Math.round(strength * sides[sideStruck(user, target)] * above * weakness * share));
+  const kept = (resisted(ability, target.resists) ? 0.5 : 1) * (user.boost ?? 1);
+  return Math.max(1, Math.round(strength * sides[sideStruck(user, target)] * above * weakness * share * kept));
 }
 
 /** Shares a sum of damage out over hits by their weights, in whole numbers that come to the sum. */

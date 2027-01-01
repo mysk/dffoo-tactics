@@ -88,8 +88,8 @@ export class LitFrame {
     return 1;
   }
 
-  /** Lights the picture and shows it. `half` is how far the board reaches from its middle, `glow` how much of its glow is seen. */
-  show(camera: Mat4, time: number, half: number, glow: number): number {
+  /** Lights the picture and shows it. `half` is how far the board reaches from its middle, `glow` how much of its glow is seen, `mood` what its light is multiplied by. */
+  show(camera: Mat4, time: number, half: number, glow: number, mood: readonly [number, number, number]): number {
     const { gl } = this;
     const { width, height } = this.#size!;
     const whole = this.#whole!;
@@ -126,6 +126,7 @@ export class LitFrame {
     gl.uniform4f(at("uView"), ...this.#view);
     gl.uniform2f(at("uSize"), width, height);
     gl.uniform3f(at("uSun"), ...sun);
+    gl.uniform3f(at("uMood"), ...mood);
     gl.uniform1f(at("uTime"), time);
     gl.uniform1f(at("uShadeTexel"), 1 / this.#shade.side);
     gl.uniform1f(at("uHalf"), half);

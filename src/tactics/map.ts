@@ -37,6 +37,8 @@ export type PropPlacement = {
 };
 /** A stream or a track on its way out of the field, where it is only to be seen: a line of points, in tiles. */
 export type Way = { ground: "water" | "track"; wide: number; points: [x: number, z: number][] };
+/** How a field is lit: what its light is multiplied by, and whether the meadow's weather is over it. */
+export type Mood = { light: [red: number, green: number, blue: number]; weather: boolean };
 export type MapData = {
   name: string;
   heights: string[];
@@ -44,6 +46,7 @@ export type MapData = {
   ramps: string[];
   props: PropPlacement[];
   beyond?: Way[];
+  mood?: Partial<Mood>;
 };
 export type FieldMap = {
   name: string;
@@ -53,6 +56,7 @@ export type FieldMap = {
   tiles: Tile[];
   props: PropPlacement[];
   beyond: Way[];
+  mood: Mood;
   at(x: number, z: number): Tile | undefined;
 };
 
@@ -92,7 +96,7 @@ export function readMap(data: MapData): FieldMap {
   );
   const at = (x: number, z: number) => (x >= 0 && z >= 0 && x < width && z < depth ? cells[z * width + x] : undefined);
   const tiles = cells.filter((tile) => tile !== undefined);
-  return { name: data.name, width, depth, tiles, props: data.props, beyond: data.beyond ?? [], at };
+  return { name: data.name, width, depth, tiles, props: data.props, beyond: data.beyond ?? [], mood: { light: [1, 1, 1], weather: true, ...data.mood }, at };
 }
 
 /** Where a unit is: the tile it stands on, or the north-west one of those it takes up. */

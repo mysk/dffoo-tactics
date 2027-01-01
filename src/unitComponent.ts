@@ -1,5 +1,5 @@
 import { registerComponent } from "@memoriaengine/runtime";
-import { elements, skillsets, type Element, type Skillset } from "./tactics/abilities.ts";
+import { elements, resistances, skillsets, type Element, type Resistance, type Skillset } from "./tactics/abilities.ts";
 import type { Direction } from "./tactics/map.ts";
 
 /** What makes an entity a unit of the battle: its side, the tile it starts on and how it moves. */
@@ -25,7 +25,16 @@ export type UnitComponent = {
   /** How it goes on foot: one of the gaits of the presentation. */
   gait: "run" | "patter" | "goblin" | "skeleton" | "giant";
   portrait: string;
+  /** What it takes half of. */
+  resists: Resistance;
+  /**
+   * What sets it apart: a fuse that a blow lights, wings, a blow back as its HP falls past a half and a fifth, an orb
+   * that has to be kept up, or coming back after it has fallen.
+   */
+  trait: Trait;
 };
+export const traits = ["none", "volatile", "flying", "wrathful", "orb", "returning"] as const;
+export type Trait = (typeof traits)[number];
 declare module "@memoriaengine/runtime" {
   interface ComponentTypes {
     unit: UnitComponent;
@@ -53,6 +62,8 @@ registerComponent({
     skills: { label: "Abilities", kind: "choice", options: Object.keys(skillsets) },
     gait: { label: "Gait", kind: "choice", options: ["run", "patter", "goblin", "skeleton", "giant"] },
     portrait: { label: "Portrait", kind: "file", suffixes: [".g1t", ".g1t.dz"] },
+    resists: { label: "Resists", kind: "choice", options: [...resistances] },
+    trait: { label: "Trait", kind: "choice", options: [...traits] },
   },
   defaults: {
     type: "unit",
@@ -71,5 +82,7 @@ registerComponent({
     skills: "none",
     gait: "run",
     portrait: "",
+    resists: "none",
+    trait: "none",
   },
 });
